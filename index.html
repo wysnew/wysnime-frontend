@@ -1,0 +1,3932 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<script>
+(function(){
+  function show(msg){
+    var b=document.getElementById('__dbg');
+    if(!b){b=document.createElement('pre');b.id='__dbg';
+      b.style.cssText='position:fixed;left:0;right:0;bottom:70px;max-height:45vh;overflow:auto;margin:0;padding:10px;background:#7f1d1d;color:#fff;font:11px/1.4 monospace;z-index:99999;white-space:pre-wrap';
+      (document.body||document.documentElement).appendChild(b);}
+    b.textContent+=msg+'\n\n';
+  }
+  window.addEventListener('error',function(e){ if(e.target&&e.target.tagName) return; show('ERROR: '+e.message+' @ line '+e.lineno+':'+e.colno); });
+  window.addEventListener('unhandledrejection',function(e){ show('PROMISE: '+(e.reason&&e.reason.message||e.reason)); });
+  var oe=console.error; console.error=function(){ try{show('console.error: '+Array.prototype.map.call(arguments,function(a){return a&&a.stack||a}).join(' '));}catch(_){} oe.apply(console,arguments); };
+})();
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0C10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wysnime" />
+  <meta name="description" content="Wysnime — Streaming anime dark minimalist bebas iklan dengan Live Danmaku & integrasi server real-time." />
+  <title>Wysnime — Minimalist Ad-Free Anime Streaming</title>
+
+  <!-- Inline SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0C10'/%3E%3Cpath d='M12 18L23 48L32 26L41 48L52 18' stroke='%2300D4FF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%233B82F6'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230A0C10'/%3E%3Cpath d='M34 52L65 134L90 74L115 134L146 52' stroke='%2300D4FF' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='90' cy='38' r='11' fill='%233B82F6'/%3E%3C/svg%3E" />
+
+  <!-- Inline PWA Manifest for Home-Screen Installation -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Wysnime%20-%20Ad-Free%20Anime%22%2C%22short_name%22%3A%22Wysnime%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A0C10%22%2C%22theme_color%22%3A%22%230A0C10%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230A0C10%27%2F%253E%253Cpath%2520d%3D%27M96%2520148L184%2520380L256%2520212L328%2520380L416%2520148%27%2520stroke%3D%27%252300D4FF%27%2520stroke-width%3D%2744%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27108%27%2520r%3D%2730%27%2520fill%3D%27%25233B82F6%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0C10',
+            slatecard: '#12161F',
+            slatehover: '#181E2B',
+            slateborder: '#1E2534',
+            wcyan: '#00D4FF',
+            wblue: '#3B82F6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- HLS.js for .m3u8 Adaptive Streaming -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100dvh;
+      background-color: #0A0C10;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pb-safe-nav {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    button,
+    a,
+    select,
+    input,
+    [data-action] {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0C10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2534;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2D3748;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Live Danmaku Floating Comment Item */
+    .danmaku-item {
+      position: absolute;
+      left: 100%;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.96),
+        0 0 8px rgba(0, 0, 0, 0.9);
+      will-change: transform;
+      user-select: none;
+      line-height: 1.35;
+    }
+
+    .danmaku-mine {
+      border: 1px solid rgba(0, 212, 255, 0.85);
+      background: rgba(10, 12, 16, 0.68);
+      padding: 1px 10px;
+      border-radius: 9999px;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].wys-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].wys-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    input[type="range"].wys-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 9999px;
+      background: #00D4FF;
+      margin-top: -5px;
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col bg-obsidian text-slate-100 pb-safe-nav md:pb-10 selection:bg-wcyan/25 selection:text-wcyan">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-slateborder">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+      <div class="h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand Logo: Wysnime -->
+        <button data-action="go-home" type="button" class="flex items-center gap-2 shrink-0 group focus:outline-none min-h-[42px]">
+          <div class="w-9 h-9 rounded-xl bg-slatecard border border-slateborder flex items-center justify-center group-hover:border-wcyan/60 transition-colors">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="wysGrad" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00D4FF" />
+                  <stop offset="100%" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+              <path d="M3 6.5L7.5 18.5L12 9.5L16.5 18.5L21 6.5" stroke="url(#wysGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="5" r="1.8" fill="#3B82F6" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-base sm:text-lg font-bold tracking-tight text-white">Wysnime</span>
+            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wider uppercase bg-wcyan/15 text-wcyan border border-wcyan/25">
+              Ad-Free
+            </span>
+          </div>
+        </button>
+
+        <!-- Real-Time Search Bar -->
+        <div class="flex-1 max-w-md min-w-0">
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Cari anime (cth: Black Clover)..."
+              autocomplete="off"
+              class="w-full bg-slatecard border border-slateborder rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-wcyan transition-colors min-h-[40px]"
+            />
+            <button
+              id="clearSearchBtn"
+              data-action="clear-search"
+              type="button"
+              title="Hapus pencarian"
+              class="hidden absolute right-1.5 p-1.5 text-slate-400 hover:text-white rounded-lg"
+            >
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Backend API Status Pill -->
+        <button
+          id="backendStatusPill"
+          data-action="open-backend-modal"
+          type="button"
+          title="Status & Pengaturan Server Backend"
+          class="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-[11px] font-medium text-slate-300 transition-colors min-h-[40px]"
+        >
+          <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="backendStatusText" class="hidden sm:inline">Cek API...</span>
+          <span id="backendStatusShort" class="sm:hidden">API</span>
+        </button>
+
+        <!-- Desktop Top Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-slatecard p-1 rounded-xl border border-slateborder" aria-label="Menu Utama">
+          <button data-action="switch-view" data-value="explore" data-nav="explore" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slatehover text-white border border-slateborder">
+            Jelajah
+          </button>
+          <button data-action="switch-view" data-value="continue" data-nav="continue" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
+            <span>Lanjut</span>
+            <span id="continueBadgeDesktop" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-wcyan/20 text-wcyan font-semibold">0</span>
+          </button>
+          <button data-action="switch-view" data-value="watchlist" data-nav="watchlist" type="button" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
+            <span>Watchlist</span>
+            <span id="watchlistBadgeDesktop" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-wblue/25 text-blue-300 font-semibold">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-obsidian/95 backdrop-blur-md border-t border-slateborder px-3 pt-2 bottom-nav-safe" aria-label="Navigasi Bawah Mobile">
+    <div class="flex items-center justify-around gap-2 max-w-md mx-auto">
+      <button data-action="switch-view" data-value="explore" data-nav="explore" type="button" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition-all bg-slatehover text-white border border-wcyan/45 min-h-[46px]">
+        <svg class="w-4 h-4 text-wcyan pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+        </svg>
+        <span class="pointer-events-none">Jelajah</span>
+      </button>
+      <button data-action="switch-view" data-value="continue" data-nav="continue" type="button" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-medium flex flex-col items-center justify-center gap-1 transition-all text-slate-400 border border-slateborder relative min-h-[46px]">
+        <div class="relative pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="continueBadgeMobile" class="hidden absolute -top-1.5 -right-3 px-1.5 rounded-full text-[9px] bg-wcyan text-obsidian font-bold">0</span>
+        </div>
+        <span class="pointer-events-none">Lanjut</span>
+      </button>
+      <button data-action="switch-view" data-value="watchlist" data-nav="watchlist" type="button" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-medium flex flex-col items-center justify-center gap-1 transition-all text-slate-400 border border-slateborder relative min-h-[46px]">
+        <div class="relative pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+          <span id="watchlistBadgeMobile" class="hidden absolute -top-1.5 -right-3 px-1.5 rounded-full text-[9px] bg-wblue text-white font-bold">0</span>
+        </div>
+        <span class="pointer-events-none">Watchlist</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5">
+
+    <!-- ==================== VIEW 1: JELAJAH (CATALOG) ==================== -->
+    <section id="exploreView" class="space-y-4 animate-fade-in">
+      <!-- Top Bar: Section Title + Catalog Source Indicator -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <h1 id="catalogHeading" class="text-lg sm:text-xl font-semibold text-white tracking-tight">Anime Populer</h1>
+          <p id="catalogSubheading" class="text-xs text-slate-400 mt-0.5">Katalog anime global terhubung ke server Sub Indo • Tanpa iklan</p>
+        </div>
+        <div class="self-start sm:self-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slatecard border border-slateborder text-[11px] text-slate-300">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="apiStatusText">Katalog Siap</span>
+        </div>
+      </div>
+
+      <!-- Direct Backend Server Search Strip (Appears when searching) -->
+      <div id="serverSearchSection" class="hidden bg-slatecard/95 border border-wcyan/35 rounded-2xl p-3.5 space-y-2.5 animate-fade-in">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-wcyan"></span>
+            <h2 class="text-xs font-semibold text-white">Hasil Langsung di Server Sub Indo</h2>
+          </div>
+          <span id="serverSearchCount" class="text-[11px] font-mono text-wcyan">Mencari...</span>
+        </div>
+        <div id="serverSearchStrip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Horizontal Scrollable Genre Pills -->
+      <div id="genreBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Anime Cards Grid -->
+      <div id="animeGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"></div>
+
+      <!-- Load More Pagination Bar -->
+      <div id="loadMoreContainer" class="pt-3 flex flex-col items-center justify-center gap-2">
+        <button
+          id="loadMoreBtn"
+          data-action="load-more"
+          type="button"
+          class="px-6 py-2.5 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder hover:border-wcyan/50 text-xs sm:text-sm font-semibold text-slate-100 transition-all flex items-center gap-2 min-h-[44px]"
+        >
+          <span id="loadMoreText" class="pointer-events-none">Muat Lebih Banyak</span>
+        </button>
+        <p id="catalogCountLabel" class="text-[11px] text-slate-500">Menampilkan 24 anime</p>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyCatalogState" class="hidden py-14 text-center bg-slatecard rounded-2xl border border-slateborder px-4">
+        <div class="w-12 h-12 rounded-2xl bg-slatehover border border-slateborder flex items-center justify-center mx-auto mb-3 text-slate-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </div>
+        <h3 class="text-sm font-semibold text-white">Anime tidak ditemukan di katalog</h3>
+        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Coba kata kunci lain atau reset filter genre untuk kembali ke daftar utama.</p>
+        <button data-action="reset-filters" type="button" class="mt-4 px-4 py-2.5 rounded-xl bg-wcyan/15 text-wcyan border border-wcyan/30 text-xs font-medium hover:bg-wcyan/25 transition-colors min-h-[42px]">
+          Reset Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: WATCH & DETAIL ROOM ==================== -->
+    <section id="watchView" class="hidden space-y-4 animate-fade-in">
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button data-action="back-to-catalog" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-xs font-medium text-slate-200 transition-colors min-h-[42px]">
+          <svg class="w-4 h-4 text-wcyan pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <span class="pointer-events-none">Kembali</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="watchEpBadge" class="px-3 py-1.5 rounded-xl bg-wcyan/15 border border-wcyan/35 text-wcyan text-xs font-semibold">
+            Episode 1
+          </span>
+
+          <button
+            id="topWatchlistBtn"
+            data-action="toggle-watchlist"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-xs font-semibold text-slate-200 transition-colors min-h-[42px]"
+          >
+            <svg id="topWatchlistIcon" class="w-3.5 h-3.5 text-wcyan pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+            </svg>
+            <span id="topWatchlistText" class="pointer-events-none">+ Watchlist</span>
+          </button>
+
+          <button data-action="toggle-theater" type="button" title="Mode Teater" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-xs text-slate-300 transition-colors min-h-[42px]">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            </svg>
+            <span id="theaterBtnLabel" class="pointer-events-none">Mode Teater</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Watch Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Primary Column: Dual Video Player + Status Bar + Live Danmaku + Custom Loader -->
+        <div id="watchPrimaryCol" class="lg:col-span-8 space-y-3.5">
+
+          <!-- Dual-Mode Switcher & Backend Lookup Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slatecard p-2 rounded-2xl border border-slateborder">
+            <div class="flex items-center gap-1.5">
+              <button id="modeServerBtn" data-action="set-player-mode" data-value="server" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-wcyan/20 text-white border border-wcyan/50 flex items-center gap-1.5 min-h-[40px]">
+                <span class="w-2 h-2 rounded-full bg-wcyan pointer-events-none"></span>
+                <span class="pointer-events-none">Server Stream</span>
+              </button>
+              <button id="modeYoutubeBtn" data-action="set-player-mode" data-value="youtube" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5 min-h-[40px]">
+                <svg class="w-3.5 h-3.5 text-rose-400 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span class="pointer-events-none">Trailer / YouTube</span>
+              </button>
+            </div>
+
+            <!-- Live Backend Lookup Status Pill -->
+            <div class="flex items-center gap-2 px-2">
+              <span id="backendLookupBar" class="text-[11px] font-mono text-wcyan bg-obsidian px-2.5 py-1 rounded-lg border border-slateborder">
+                Siap memutar
+              </span>
+            </div>
+          </div>
+
+          <!-- Unified 16:9 Video Stage Container -->
+          <div id="videoStage" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-slateborder select-none">
+
+            <!-- Mode A: HTML5 / HLS.js Direct Video Element -->
+            <video
+              id="hlsVideo"
+              data-action="toggle-play"
+              class="hidden w-full h-full object-contain bg-black"
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <!-- Mode B: Responsive Embed Iframe (Backend Embed or YouTube) -->
+            <iframe
+              id="embedIframe"
+              class="hidden w-full h-full border-0"
+              src=""
+              title="Wysnime Video Stream"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowfullscreen
+            ></iframe>
+
+            <!-- Player Status / Loading / Fallback Banner Overlay -->
+            <div id="playerStatusOverlay" class="absolute inset-0 z-10 bg-obsidian/92 flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+              <div id="playerSpinner" class="w-9 h-9 rounded-full border-2 border-wcyan/25 border-t-wcyan animate-spin mb-3"></div>
+              <p id="playerStatusTitle" class="text-xs sm:text-sm font-semibold text-white max-w-md">
+                Mencari di server Sub Indo...
+              </p>
+              <p id="playerStatusSub" class="text-[11px] text-slate-400 mt-1 max-w-sm">
+                Menghubungkan ke server Wysnime
+              </p>
+
+              <!-- 1-Click Fallback Actions -->
+              <div id="playerFallbackActions" class="hidden flex flex-wrap items-center justify-center gap-2 mt-4">
+                <button
+                  data-action="set-player-mode"
+                  data-value="youtube"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-wcyan to-wblue text-obsidian text-xs font-semibold hover:opacity-95 transition-opacity min-h-[40px]"
+                >
+                  Putar Trailer Resmi
+                </button>
+                <a
+                  id="overlayYoutubeSearchLink"
+                  href="https://www.youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-rose-500/40 text-rose-300 text-xs font-medium transition-colors min-h-[40px] inline-flex items-center"
+                >
+                  Cari di YouTube Resmi
+                </a>
+                <button
+                  data-action="retry-stream"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-slate-200 text-xs font-medium transition-colors min-h-[40px]"
+                >
+                  Coba Lagi
+                </button>
+                <button
+                  data-action="open-manual-drawer"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-slatehover border border-wcyan/40 text-wcyan text-xs font-medium transition-colors min-h-[40px]"
+                >
+                  Custom Stream URL
+                </button>
+              </div>
+            </div>
+
+            <!-- LIVE DANMAKU FLOATING LAYER (Positioned ON TOP of both <video> and <iframe>) -->
+            <div
+              id="danmakuLayer"
+              class="absolute inset-0 overflow-hidden pointer-events-none z-20 transition-opacity duration-200"
+              style="opacity: 0.9;"
+            ></div>
+
+            <!-- Auto-Next Countdown Banner -->
+            <div id="autoNextBanner" class="hidden absolute bottom-16 right-4 z-30 bg-slatecard/95 backdrop-blur-md border border-wcyan/50 rounded-xl px-4 py-2.5 shadow-lg flex items-center gap-3">
+              <span class="text-xs text-slate-200">Lanjut ke <strong id="nextEpNumberLabel" class="text-wcyan">Ep 2</strong> dalam <span id="autoNextCountdown" class="font-mono">3</span>d...</span>
+              <button data-action="cancel-autonext" type="button" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slatehover text-slate-300 hover:text-white min-h-[34px]">Batal</button>
+            </div>
+
+            <!-- Custom Controls for Direct HLS / MP4 Video -->
+            <div id="customControls" class="hidden absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/95 via-black/75 to-transparent pt-8 pb-2.5 px-3 sm:px-4">
+              <div class="mb-2 flex items-center">
+                <input
+                  id="seekSlider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="0"
+                  class="wys-slider w-full"
+                  aria-label="Durasi Video"
+                />
+              </div>
+
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button data-action="toggle-play" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-wcyan/25 text-white transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center" aria-label="Play atau Pause">
+                    <svg id="playIcon" class="w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                    <svg id="pauseIcon" class="hidden w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                    </svg>
+                  </button>
+
+                  <button data-action="skip-backward" type="button" title="Mundur 10 detik" class="px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors min-h-[36px]">
+                    <span class="text-[11px] font-mono pointer-events-none">-10s</span>
+                  </button>
+
+                  <button data-action="skip-forward" type="button" title="Maju 10 detik" class="px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors min-h-[36px]">
+                    <span class="text-[11px] font-mono pointer-events-none">+10s</span>
+                  </button>
+
+                  <div class="flex items-center gap-1.5">
+                    <button data-action="toggle-mute" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center" aria-label="Mute">
+                      <svg id="volHighIcon" class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+                      </svg>
+                      <svg id="volMuteIcon" class="hidden w-4 h-4 text-rose-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"></path>
+                      </svg>
+                    </button>
+                    <input
+                      id="volumeSlider"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value="0.85"
+                      class="wys-slider hidden sm:block w-16"
+                      aria-label="Volume"
+                    />
+                  </div>
+
+                  <span class="text-[11px] font-mono text-slate-300 tabular-nums">
+                    <span id="currentTimeLabel">00:00</span>
+                    <span class="text-slate-500 mx-0.5">/</span>
+                    <span id="durationLabel">00:00</span>
+                  </span>
+                </div>
+
+                <!-- Right Controls: Speed + PiP + Fullscreen -->
+                <div class="flex items-center gap-1.5">
+                  <select
+                    id="speedSelect"
+                    aria-label="Kecepatan Putar"
+                    class="bg-white/10 hover:bg-white/15 text-slate-200 text-[11px] font-mono rounded-lg px-2 py-1.5 border border-white/10 focus:outline-none min-h-[36px]"
+                  >
+                    <option value="0.5" class="bg-slatecard">0.5x</option>
+                    <option value="1" selected class="bg-slatecard">1.0x</option>
+                    <option value="1.25" class="bg-slatecard">1.25x</option>
+                    <option value="1.5" class="bg-slatecard">1.5x</option>
+                    <option value="2" class="bg-slatecard">2.0x</option>
+                  </select>
+
+                  <button data-action="toggle-pip" type="button" title="Picture-in-Picture" class="hidden sm:flex p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors min-h-[36px] min-w-[36px] items-center justify-center" aria-label="Picture in Picture">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                      <rect x="11" y="11" width="8" height="6" rx="1" fill="currentColor"></rect>
+                    </svg>
+                  </button>
+
+                  <button data-action="toggle-fullscreen" type="button" title="Layar Penuh" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center" aria-label="Fullscreen">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Episode Navigation & Auto-Next Toggle Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slatecard rounded-2xl border border-slateborder px-3.5 py-2.5">
+            <div class="flex items-center gap-2">
+              <button
+                id="prevEpBtn"
+                data-action="prev-episode"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-slatehover border border-slateborder text-xs font-medium text-slate-200 disabled:opacity-40 transition-colors min-h-[40px]"
+              >
+                &larr; Ep Sebelumnya
+              </button>
+              <button
+                id="nextEpBtn"
+                data-action="next-episode"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-wcyan/15 hover:bg-wcyan/25 border border-wcyan/40 text-xs font-semibold text-wcyan disabled:opacity-40 transition-colors min-h-[40px]"
+              >
+                Ep Berikutnya &rarr;
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <span>Auto-Next</span>
+              <button id="autoNextToggle" data-action="toggle-autonext" type="button" role="switch" aria-checked="true" class="w-10 h-5 rounded-full bg-wcyan relative transition-colors focus:outline-none">
+                <span id="autoNextKnob" class="block w-4 h-4 rounded-full bg-obsidian translate-x-5 transition-transform ml-0.5 pointer-events-none"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== LIVE DANMAKU COMPOSER BAR ==================== -->
+          <div class="bg-slatecard rounded-2xl border border-slateborder p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="danmakuToggleBtn" data-action="toggle-danmaku" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-wcyan/15 border border-wcyan/45 text-wcyan text-xs font-semibold transition-colors min-h-[38px]">
+                  <span id="danmakuDot" class="w-2 h-2 rounded-full bg-wcyan pointer-events-none"></span>
+                  <span id="danmakuToggleLabel" class="pointer-events-none">Danmaku ON</span>
+                </button>
+
+                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <span>Opasitas</span>
+                  <input
+                    id="danmakuOpacitySlider"
+                    type="range"
+                    min="20"
+                    max="100"
+                    value="90"
+                    class="wys-slider w-16 sm:w-20"
+                    aria-label="Opasitas Danmaku"
+                  />
+                  <span id="danmakuOpacityLabel" class="font-mono text-slate-300 w-8">90%</span>
+                </div>
+
+                <select
+                  id="danmakuSpeedSelect"
+                  aria-label="Kecepatan Danmaku"
+                  class="bg-obsidian border border-slateborder rounded-xl px-2.5 py-1.5 text-[11px] text-slate-300 focus:outline-none min-h-[36px]"
+                >
+                  <option value="slow">Lambat</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="fast">Cepat</option>
+                </select>
+              </div>
+
+              <!-- Color Swatches -->
+              <div class="flex items-center gap-1.5" role="radiogroup" aria-label="Warna Komentar Danmaku">
+                <button type="button" data-action="pick-danmaku-color" data-value="#FFFFFF" class="danmaku-color-btn w-5 h-5 rounded-full bg-white ring-2 ring-wcyan ring-offset-2 ring-offset-slatecard transition-transform" title="Putih"></button>
+                <button type="button" data-action="pick-danmaku-color" data-value="#00D4FF" class="danmaku-color-btn w-5 h-5 rounded-full bg-wcyan opacity-75 hover:opacity-100 transition-transform" title="Cyan"></button>
+                <button type="button" data-action="pick-danmaku-color" data-value="#FACC15" class="danmaku-color-btn w-5 h-5 rounded-full bg-yellow-400 opacity-75 hover:opacity-100 transition-transform" title="Kuning"></button>
+                <button type="button" data-action="pick-danmaku-color" data-value="#F472B6" class="danmaku-color-btn w-5 h-5 rounded-full bg-pink-400 opacity-75 hover:opacity-100 transition-transform" title="Pink"></button>
+                <button type="button" data-action="pick-danmaku-color" data-value="#4ADE80" class="danmaku-color-btn w-5 h-5 rounded-full bg-green-400 opacity-75 hover:opacity-100 transition-transform" title="Hijau"></button>
+              </div>
+            </div>
+
+            <form id="danmakuForm" class="flex items-center gap-2">
+              <input
+                id="danmakuInput"
+                type="text"
+                maxlength="70"
+                placeholder="Kirim komentar melayang di menit ini..."
+                class="flex-1 bg-obsidian border border-slateborder rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-wcyan transition-colors min-h-[42px]"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-wcyan to-wblue text-obsidian font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity shrink-0 min-h-[42px]"
+              >
+                Kirim
+              </button>
+            </form>
+          </div>
+
+          <!-- ==================== COLLAPSIBLE CUSTOM STREAM LOADER ==================== -->
+          <div class="bg-slatecard rounded-2xl border border-slateborder overflow-hidden">
+            <button
+              type="button"
+              data-action="toggle-manual-drawer"
+              class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slatehover/60 transition-colors min-h-[44px]"
+            >
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-wcyan pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                <span class="text-xs font-semibold text-slate-200 pointer-events-none">Custom Stream Loader (.m3u8 / .mp4 / YouTube URL)</span>
+              </div>
+              <svg id="manualDrawerChevron" class="w-4 h-4 text-slate-400 transition-transform pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+
+            <div id="manualDrawerBody" class="hidden px-4 pb-4 pt-1 border-t border-slateborder space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-400">Tempel link stream langsung atau cari episode resmi di channel partner:</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <a
+                    id="museSearchLink"
+                    href="https://www.youtube.com/results?search_query=Muse+Indonesia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-medium transition-colors"
+                  >
+                    Muse Indonesia
+                  </a>
+                  <a
+                    id="anioneSearchLink"
+                    href="https://www.youtube.com/results?search_query=Ani-One+Asia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-medium transition-colors"
+                  >
+                    Ani-One Asia
+                  </a>
+                </div>
+              </div>
+
+              <form id="customStreamForm" class="flex items-center gap-2">
+                <input
+                  id="customStreamInput"
+                  type="url"
+                  placeholder="https://example.com/video.m3u8 atau https://youtu.be/..."
+                  class="flex-1 bg-obsidian border border-slateborder rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-wcyan min-h-[42px]"
+                />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-wcyan/20 hover:bg-wcyan/30 border border-wcyan/45 text-xs font-semibold text-wcyan transition-colors shrink-0 min-h-[42px]">
+                  Putar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Episode Selector + Anime Details -->
+        <div id="watchSecondaryCol" class="lg:col-span-4 space-y-4">
+
+          <!-- Episode Selector Card -->
+          <div class="bg-slatecard rounded-2xl border border-slateborder p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm font-semibold text-white">Daftar Episode</h2>
+                  <span id="scrapedEpCountBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slatehover text-slate-400 border border-slateborder">
+                    Cek server...
+                  </span>
+                </div>
+                <p id="episodeCountSubtitle" class="text-[11px] text-slate-400 mt-0.5">Pilih episode untuk memutar</p>
+              </div>
+              <span id="episodeRangeIndicator" class="text-[11px] font-mono font-medium text-wcyan bg-wcyan/10 border border-wcyan/25 px-2.5 py-1 rounded-lg shrink-0">
+                1 - 12
+              </span>
+            </div>
+
+            <!-- Filter Toggle: All Episodes vs Exact Backend Matched Episodes -->
+            <div id="epFilterToggleRow" class="hidden flex items-center gap-1.5 bg-obsidian p-1 rounded-xl border border-slateborder">
+              <button
+                id="epFilterAllBtn"
+                data-action="set-ep-filter"
+                data-value="all"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slatehover text-white transition-colors min-h-[34px]"
+              >
+                Semua Episode
+              </button>
+              <button
+                id="epFilterServerBtn"
+                data-action="set-ep-filter"
+                data-value="server"
+                type="button"
+                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition-colors min-h-[34px]"
+              >
+                Tersedia di Server
+              </button>
+            </div>
+
+            <!-- Matched Server Series Switcher -->
+            <div id="matchedSeriesBox" class="hidden bg-obsidian rounded-xl border border-slateborder p-2.5 space-y-1.5">
+              <label for="matchedSeriesSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Rilis Ditemukan di Server
+              </label>
+              <select
+                id="matchedSeriesSelect"
+                class="w-full bg-slatecard border border-slateborder rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-wcyan min-h-[38px]"
+              ></select>
+            </div>
+
+            <!-- 50-Episode Range Tabs -->
+            <div id="episodeRangeTabs" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Interactive Episode Grid -->
+            <div id="episodeGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Anime Metadata & Watchlist Card -->
+          <div class="bg-slatecard rounded-2xl border border-slateborder p-4 space-y-4">
+            <div class="flex gap-3.5">
+              <div class="relative w-20 h-28 rounded-xl border border-slateborder overflow-hidden shrink-0 bg-gradient-to-br from-slatehover via-slatecard to-obsidian flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-6 h-6 text-wcyan/70 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6.5L7.5 18.5L12 9.5L16.5 18.5L21 6.5" />
+                </svg>
+                <span id="detailPosterFallbackTitle" class="text-[9px] font-semibold text-slate-300 line-clamp-3 leading-tight">Wysnime</span>
+                <img
+                  id="detailPoster"
+                  src=""
+                  alt="Poster Anime"
+                  class="absolute inset-0 w-full h-full object-cover z-10"
+                />
+              </div>
+
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <h2 id="detailTitle" class="text-base font-bold text-white leading-snug line-clamp-2">Judul Anime</h2>
+                <p id="detailAltTitle" class="text-[11px] text-slate-400 truncate">-</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span id="detailScore" class="px-2 py-0.5 rounded-lg bg-amber-400/10 border border-amber-400/25 text-amber-300 text-[11px] font-semibold">★ 8.5</span>
+                  <span id="detailStatus" class="px-2 py-0.5 rounded-lg bg-slatehover border border-slateborder text-slate-300 text-[11px]">Finished</span>
+                  <span id="detailStudio" class="px-2 py-0.5 rounded-lg bg-slatehover border border-slateborder text-slate-400 text-[11px] truncate max-w-[130px]">Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="toggleWatchlistBtn"
+              data-action="toggle-watchlist"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all bg-slatehover hover:bg-slateborder border-slateborder text-white min-h-[42px]"
+            >
+              <svg id="watchlistHeartIcon" class="w-4 h-4 text-wcyan pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+              </svg>
+              <span id="watchlistBtnText" class="pointer-events-none">+ Watchlist</span>
+            </button>
+
+            <div id="detailGenres" class="flex flex-wrap gap-1.5"></div>
+
+            <div class="pt-2 border-t border-slateborder">
+              <h3 class="text-xs font-semibold text-slate-300 mb-1">Sinopsis</h3>
+              <p id="detailSynopsis" class="text-xs text-slate-400 leading-relaxed max-h-36 overflow-y-auto pr-1">
+                Memuat sinopsis...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LANJUT NONTON ==================== -->
+    <section id="continueView" class="hidden space-y-5 animate-fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-semibold text-white tracking-tight">Lanjut Nonton</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Riwayat episode terakhir yang kamu tonton tersimpan di perangkat</p>
+        </div>
+        <button id="clearContinueBtn" data-action="clear-continue" type="button" class="hidden px-3 py-2 rounded-xl bg-slatecard hover:bg-rose-500/15 border border-slateborder hover:border-rose-500/30 text-xs text-slate-400 hover:text-rose-300 transition-colors min-h-[40px]">
+          Hapus Riwayat
+        </button>
+      </div>
+
+      <div id="continueGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div id="emptyContinueState" class="hidden py-16 text-center bg-slatecard rounded-2xl border border-slateborder px-4">
+        <p class="text-sm font-semibold text-white">Belum ada riwayat tontonan</p>
+        <p class="text-xs text-slate-400 mt-1">Klik salah satu anime di menu Jelajah untuk mulai menonton.</p>
+        <button type="button" data-action="switch-view" data-value="explore" class="mt-4 px-4 py-2.5 rounded-xl bg-wcyan/15 text-wcyan border border-wcyan/35 text-xs font-medium hover:bg-wcyan/25 transition-colors min-h-[42px]">
+          Jelajahi Anime
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: WATCHLIST ==================== -->
+    <section id="watchlistView" class="hidden space-y-5 animate-fade-in">
+      <div>
+        <h1 class="text-lg sm:text-xl font-semibold text-white tracking-tight">Watchlist Saya</h1>
+        <p class="text-xs text-slate-400 mt-0.5">Daftar anime favorit yang kamu simpan untuk ditonton nanti</p>
+      </div>
+
+      <div id="watchlistGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+
+      <div id="emptyWatchlistState" class="hidden py-16 text-center bg-slatecard rounded-2xl border border-slateborder px-4">
+        <p class="text-sm font-semibold text-white">Watchlist masih kosong</p>
+        <p class="text-xs text-slate-400 mt-1">Tekan tombol "+ Watchlist" pada halaman anime untuk menyimpannya di sini.</p>
+        <button type="button" data-action="switch-view" data-value="explore" class="mt-4 px-4 py-2.5 rounded-xl bg-wcyan/15 text-wcyan border border-wcyan/35 text-xs font-medium hover:bg-wcyan/25 transition-colors min-h-[42px]">
+          Cari Anime
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slateborder mt-10 py-6 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p><span class="text-slate-300 font-semibold">Wysnime</span> — Minimalist Ad-Free Anime PWA</p>
+      <p id="footerApiLabel" class="font-mono text-[11px]">Backend: https://wysnime-backend.vercel.app</p>
+    </div>
+  </footer>
+
+  <!-- ==================== BACKEND API SETTINGS & INSPECTOR MODAL ==================== -->
+  <div id="backendModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slatecard border border-slateborder rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalBackendDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h3 class="text-sm font-bold text-white">Pengaturan & Status Backend</h3>
+        </div>
+        <button data-action="close-backend-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slatehover min-h-[36px] min-w-[36px] flex items-center justify-center">
+          <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="backendUrlForm" class="space-y-3">
+        <div>
+          <label for="backendUrlInput" class="block text-[11px] font-medium text-slate-400 mb-1">
+            URL Server Backend (FastAPI / Vercel)
+          </label>
+          <input
+            id="backendUrlInput"
+            type="url"
+            required
+            placeholder="https://wysnime-backend.vercel.app"
+            class="w-full bg-obsidian border border-slateborder rounded-xl px-3 py-2 text-xs font-mono text-wcyan focus:outline-none focus:border-wcyan min-h-[40px]"
+          />
+        </div>
+
+        <div class="bg-obsidian border border-slateborder rounded-xl p-3 space-y-1 text-xs">
+          <span class="text-slate-500 block text-[11px]">Respons Terakhir Server</span>
+          <pre id="modalBackendResponse" class="text-slate-300 font-mono text-[11px] whitespace-pre-wrap mt-0.5 max-h-28 overflow-y-auto">Menghubungi server...</pre>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            data-action="reset-backend-url"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-obsidian hover:bg-slatehover border border-slateborder text-slate-400 hover:text-white text-xs transition-colors min-h-[40px]"
+          >
+            Default
+          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-wcyan to-wblue text-obsidian text-xs font-semibold hover:opacity-95 transition-opacity min-h-[40px]"
+            >
+              Simpan & Tes
+            </button>
+            <button
+              data-action="close-backend-modal"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-slatehover text-slate-300 text-xs font-medium hover:text-white transition-colors min-h-[40px]"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== NON-BLOCKING TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-24 md:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE STORAGE WRAPPER (IN-MEMORY FALLBACK FOR SANDBOXED WEBVIEWS)
+         ===================================================================== */
+      const memoryStorage = {};
+      const safeStorage = {
+        getItem(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+          }
+        },
+        setItem(key, val) {
+          memoryStorage[key] = String(val);
+          try {
+            window.localStorage.setItem(key, String(val));
+          } catch (e) {}
+        },
+        removeItem(key) {
+          delete memoryStorage[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {}
+        },
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = safeStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          safeStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         2. GLOBAL ERROR & IMAGE FALLBACK HANDLERS
+         ===================================================================== */
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'IMG') {
+          e.target.style.display = 'none';
+        }
+      }, true);
+
+      /* =====================================================================
+         3. CONSTANTS & CURATED 24-ANIME DATASET (INSTANT RENDER)
+         ===================================================================== */
+      const DEFAULT_BACKEND_URL = 'https://wysnime-backend.vercel.app';
+      const ANILIST_ENDPOINT = 'https://graphql.anilist.co';
+      const EPISODE_RANGE_SIZE = 50;
+
+      const STORAGE_KEYS = {
+        BACKEND_URL: 'wysnime_backend_url_v4',
+        CONTINUE: 'wysnime_continue_v4',
+        WATCHLIST: 'wysnime_watchlist_v4',
+        WATCHED_EPS: 'wysnime_watched_eps_v4',
+        DANMAKU_PREFIX: 'wysnime_danmaku_v4_',
+      };
+
+      const CATEGORIES = [
+        { id: 'POPULARITY_DESC', label: 'Populer', status: null },
+        { id: 'TRENDING_DESC', label: 'Trending', status: null },
+        { id: 'RELEASING', label: 'Sedang Tayang', status: 'RELEASING' },
+        { id: 'SCORE_DESC', label: 'Top Rating', status: null },
+      ];
+
+      const GENRES = [
+        'Semua',
+        'Action',
+        'Adventure',
+        'Fantasy',
+        'Shounen',
+        'Comedy',
+        'Drama',
+        'Sci-Fi',
+        'Romance',
+        'Slice of Life',
+      ];
+
+      const CURATED_ANIME = [
+        {
+          id: 97940,
+          title: 'Black Clover',
+          romaji: 'Black Clover',
+          episodes: 170,
+          score: '8.1',
+          year: 2017,
+          status: 'Finished',
+          genres: ['Action', 'Fantasy', 'Shounen', 'Comedy'],
+          studio: 'Studio Pierrot',
+          synopsis: 'Asta dan Yuno dibesarkan bersama di Kerajaan Clover. Saat Yuno memperoleh grimoire semanggi berdaun empat yang langka, Asta yang terlahir tanpa sihir justru mendapatkan grimoire anti-sihir demi meraih gelar Kaisar Sihir.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-bPydLjNy8Vkj.png',
+          youtubeTrailerId: 'vUjAxk1qYzQ'
+        },
+        {
+          id: 21,
+          title: 'One Piece',
+          romaji: 'ONE PIECE',
+          episodes: 1122,
+          score: '8.8',
+          year: 1999,
+          status: 'Releasing',
+          genres: ['Action', 'Adventure', 'Fantasy', 'Shounen'],
+          studio: 'Toei Animation',
+          synopsis: 'Monkey D. Luffy bersama kru Bajak Laut Topi Jerami mengarungi lautan berbahaya Grand Line demi menemukan harta karun legendaris One Piece dan menjadi Raja Bajak Laut.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-YCDoj1EkAxFn.jpg',
+          youtubeTrailerId: 'MCb13lbVGE0'
+        },
+        {
+          id: 1735,
+          title: 'Naruto Shippuden',
+          romaji: 'Naruto: Shippuuden',
+          episodes: 500,
+          score: '8.2',
+          year: 2007,
+          status: 'Finished',
+          genres: ['Action', 'Adventure', 'Shounen', 'Drama'],
+          studio: 'Studio Pierrot',
+          synopsis: 'Setelah berlatih selama dua setengah tahun bersama Jiraiya, Naruto Uzumaki kembali ke Konoha untuk menyelamatkan Sasuke dan menghadapi ancaman organisasi Akatsuki.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1735-Az5225634321.jpg',
+          youtubeTrailerId: '1dy2zPPrKD0'
+        },
+        {
+          id: 113415,
+          title: 'Jujutsu Kaisen',
+          romaji: 'JUJUTSU KAISEN',
+          episodes: 47,
+          score: '8.6',
+          year: 2020,
+          status: 'Finished',
+          genres: ['Action', 'Fantasy', 'Shounen', 'Drama'],
+          studio: 'MAPPA',
+          synopsis: 'Yuji Itadori menelan jari terkutuk milik Ryomen Sukuna untuk menyelamatkan teman-temannya dan bergabung dengan SMA Jujutsu Tokyo untuk membasmi roh kutukan.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-bbBWj4pEFseh.jpg',
+          youtubeTrailerId: 'pkKu9hLT-t8'
+        },
+        {
+          id: 101922,
+          title: 'Demon Slayer: Kimetsu no Yaiba',
+          romaji: 'Kimetsu no Yaiba',
+          episodes: 63,
+          score: '8.5',
+          year: 2019,
+          status: 'Finished',
+          genres: ['Action', 'Fantasy', 'Adventure', 'Shounen'],
+          studio: 'ufotable',
+          synopsis: 'Tanjiro Kamado menjadi pembasmi iblis setelah keluarganya dibantai dan adiknya Nezuko berubah menjadi iblis, demi mencari obat yang dapat mengembalikan adiknya menjadi manusia.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-PEn1CTc93blC.jpg',
+          youtubeTrailerId: 'VQGCKyvzIM4'
+        },
+        {
+          id: 151807,
+          title: 'Solo Leveling',
+          romaji: 'Ore dake Level Up na Ken',
+          episodes: 25,
+          score: '8.4',
+          year: 2024,
+          status: 'Finished',
+          genres: ['Action', 'Adventure', 'Fantasy'],
+          studio: 'A-1 Pictures',
+          synopsis: 'Sung Jin-Woo, hunter terlemah peringkat-E, mendapatkan sistem misterius yang memungkinkannya naik level tanpa batas setelah selamat dari dungeon ganda mematikan.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png',
+          youtubeTrailerId: 'YvGSK8mIlt8'
+        },
+        {
+          id: 154587,
+          title: "Frieren: Beyond Journey's End",
+          romaji: 'Sousou no Frieren',
+          episodes: 28,
+          score: '9.1',
+          year: 2023,
+          status: 'Finished',
+          genres: ['Adventure', 'Drama', 'Fantasy'],
+          studio: 'Madhouse',
+          synopsis: 'Setelah petualangan sepuluh tahun mengalahkan Raja Iblis bersama kelompok pahlawannya, penyihir elf Frieren memulai perjalanan baru untuk memahami arti kehidupan manusia.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-n1fmjVj4VYhj.jpg',
+          youtubeTrailerId: 'ZEkwCGJ3o7M'
+        },
+        {
+          id: 16498,
+          title: 'Attack on Titan',
+          romaji: 'Shingeki no Kyojin',
+          episodes: 94,
+          score: '8.5',
+          year: 2013,
+          status: 'Finished',
+          genres: ['Action', 'Drama', 'Fantasy', 'Shounen'],
+          studio: 'MAPPA / WIT',
+          synopsis: 'Umat manusia bertahan hidup di balik tiga lapis tembok raksasa untuk melindungi diri dari Titan pemakan manusia, hingga kemunculan Titan Kolosal menghancurkan kedamaian tersebut.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-73IhOXpJZiMF.jpg',
+          youtubeTrailerId: 'MGRm4IzK1SQ'
+        },
+        {
+          id: 116674,
+          title: 'Bleach: Thousand-Year Blood War',
+          romaji: 'BLEACH: Sennen Kessen-hen',
+          episodes: 40,
+          score: '9.0',
+          year: 2022,
+          status: 'Releasing',
+          genres: ['Action', 'Adventure', 'Fantasy', 'Shounen'],
+          studio: 'Pierrot',
+          synopsis: 'Kedamaian Soul Society mendadak hancur ketika pasukan Quincy Wandenreich yang dipimpin Yhwach menyatakan perang pemusnahan terhadap para Shinigami.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116674-p3zCuGZCM255.jpg',
+          youtubeTrailerId: '1sygUhb8Q2Y'
+        },
+        {
+          id: 127230,
+          title: 'Chainsaw Man',
+          romaji: 'Chainsaw Man',
+          episodes: 12,
+          score: '8.4',
+          year: 2022,
+          status: 'Finished',
+          genres: ['Action', 'Fantasy', 'Shounen'],
+          studio: 'MAPPA',
+          synopsis: 'Denji hidup miskin bersama iblis gergaji mesin Pochita hingga dikhianati dan menyatu dengannya menjadi Chainsaw Man yang direkrut oleh Biro Keamanan Publik.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFwpoaF.png',
+          youtubeTrailerId: 'v4yLeNt-kCU'
+        },
+        {
+          id: 137822,
+          title: 'Blue Lock',
+          romaji: 'BLUELOCK',
+          episodes: 38,
+          score: '8.2',
+          year: 2022,
+          status: 'Finished',
+          genres: ['Drama', 'Action', 'Shounen'],
+          studio: '8bit',
+          synopsis: 'Tiga ratus striker muda Jepang dikumpulkan di fasilitas pelatihan ekstrem Blue Lock untuk menciptakan satu penyerang paling egois yang mampu membawa Jepang juara Piala Dunia.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-4d0032131231.png',
+          youtubeTrailerId: 'IVsII3dLbWc'
+        },
+        {
+          id: 153288,
+          title: 'Kaiju No. 8',
+          romaji: 'Kaijuu 8-gou',
+          episodes: 12,
+          score: '8.3',
+          year: 2024,
+          status: 'Finished',
+          genres: ['Action', 'Sci-Fi', 'Shounen'],
+          studio: 'Production I.G',
+          synopsis: 'Kafka Hibino yang bekerja sebagai pembersih bangkai monster mendadak memperoleh kekuatan berubah menjadi Kaiju dan berjuang mewujudkan mimpinya bergabung dengan Angkatan Pertahanan.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-tD2s22131231.jpg',
+          youtubeTrailerId: 'V0OZWvGAqTY'
+        },
+        {
+          id: 171018,
+          title: 'Dandadan',
+          romaji: 'DAN DA DAN',
+          episodes: 12,
+          score: '8.5',
+          year: 2024,
+          status: 'Finished',
+          genres: ['Action', 'Comedy', 'Sci-Fi', 'Shounen'],
+          studio: 'Science SARU',
+          synopsis: 'Momo Ayase percaya hantu tapi menolak alien, sedangkan Okarun percaya alien tapi menyangkal hantu. Keduanya bertaruh membuktikan keyakinan masing-masing dan malah terjebak fenomena supranatural.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-2ldCj6QywuJa.jpg',
+          youtubeTrailerId: '0XJxfbN36Uw'
+        },
+        {
+          id: 150672,
+          title: 'Oshi no Ko',
+          romaji: '[Oshi no Ko]',
+          episodes: 24,
+          score: '8.6',
+          year: 2023,
+          status: 'Finished',
+          genres: ['Drama', 'Fantasy'],
+          studio: 'Doga Kobo',
+          synopsis: 'Dokter kandungan Gorou Amemiya bereinkarnasi sebagai putra kembar dari idola favoritnya, Ai Hoshino, dan menyingkap sisi gelap industri hiburan Jepang.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-24213123123.png',
+          youtubeTrailerId: 'PgBvV9ofjmA'
+        },
+        {
+          id: 140960,
+          title: 'Spy x Family',
+          romaji: 'SPY×FAMILY',
+          episodes: 37,
+          score: '8.5',
+          year: 2022,
+          status: 'Finished',
+          genres: ['Action', 'Comedy', 'Slice of Life', 'Shounen'],
+          studio: 'WIT / CloverWorks',
+          synopsis: 'Mata-mata elit Twilight membentuk keluarga palsu demi menjalankan misi perdamaian, tanpa menyadari bahwa putri angkatnya seorang telepati dan istrinya adalah pembunuh bayaran.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vN39AmOWrVB5.jpg',
+          youtubeTrailerId: 'ofXigq9aIpo'
+        },
+        {
+          id: 21459,
+          title: 'My Hero Academia',
+          romaji: 'Boku no Hero Academia',
+          episodes: 159,
+          score: '8.0',
+          year: 2016,
+          status: 'Finished',
+          genres: ['Action', 'Comedy', 'Shounen'],
+          studio: 'Bones',
+          synopsis: 'Izuku Midoriya yang terlahir tanpa kekuatan super mewarisi Quirk legendaris One For All dari pahlawan nomor satu All Might dan masuk ke SMA U.A.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-DUKLWd1B4cnt.jpg',
+          youtubeTrailerId: 'EPVkcwyLQQ8'
+        },
+        {
+          id: 11061,
+          title: 'Hunter x Hunter',
+          romaji: 'HUNTER×HUNTER (2011)',
+          episodes: 148,
+          score: '9.0',
+          year: 2011,
+          status: 'Finished',
+          genres: ['Action', 'Adventure', 'Fantasy', 'Shounen'],
+          studio: 'Madhouse',
+          synopsis: 'Gon Freecss mengikuti Ujian Hunter yang mematikan demi menjadi Hunter profesional dan menemukan ayahnya, ditemani Killua, Kurapika, dan Leorio.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-sIpBprNRfzCe.png',
+          youtubeTrailerId: 'd6kBeJjTGnY'
+        },
+        {
+          id: 120120,
+          title: 'Tokyo Revengers',
+          romaji: 'Tokyo Revengers',
+          episodes: 50,
+          score: '7.9',
+          year: 2021,
+          status: 'Finished',
+          genres: ['Action', 'Drama', 'Shounen'],
+          studio: 'LIDENFILMS',
+          synopsis: 'Takemichi Hanagaki mendadak terlempar 12 tahun ke masa lalu dan bertekad mengubah takdir Geng Tokyo Manji demi menyelamatkan mantan kekasihnya.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120120-231231231231.jpg',
+          youtubeTrailerId: 'idlLFNNpZiI'
+        },
+        {
+          id: 163270,
+          title: 'Wind Breaker',
+          romaji: 'WIND BREAKER',
+          episodes: 13,
+          score: '7.8',
+          year: 2024,
+          status: 'Finished',
+          genres: ['Action', 'Drama', 'Shounen'],
+          studio: 'CloverWorks',
+          synopsis: 'Haruka Sakura pindah ke SMA Furin yang terkenal sebagai sekolah berandalan, namun menemukan bahwa para siswanya justru menjadi pelindung kota Makochi.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163270-3123123123.jpg',
+          youtubeTrailerId: 'k7g2N3q0a8M'
+        },
+        {
+          id: 151801,
+          title: 'Mashle: Magic and Muscles',
+          romaji: 'MASHLE',
+          episodes: 24,
+          score: '7.8',
+          year: 2023,
+          status: 'Finished',
+          genres: ['Action', 'Comedy', 'Fantasy', 'Shounen'],
+          studio: 'A-1 Pictures',
+          synopsis: 'Di dunia tempat status sosial ditentukan oleh kemampuan sihir, Mash Burnedead mengandalkan kekuatan otot fisik ekstremnya untuk masuk akademi sihir bergengsi.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-123123123.jpg',
+          youtubeTrailerId: 'Al5k9hN824I'
+        },
+        {
+          id: 101280,
+          title: 'That Time I Got Reincarnated as a Slime',
+          romaji: 'Tensei Shitara Slime Datta Ken',
+          episodes: 72,
+          score: '8.1',
+          year: 2018,
+          status: 'Finished',
+          genres: ['Action', 'Adventure', 'Comedy', 'Fantasy'],
+          studio: '8bit',
+          synopsis: 'Satoru Mikami bereinkarnasi di dunia fantasi sebagai slime bernama Rimuru Tempest dan membangun Federasi Jura Tempest yang menyatukan berbagai ras monster.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-123123123.jpg',
+          youtubeTrailerId: 'uOzwqb74K34'
+        },
+        {
+          id: 108465,
+          title: 'Mushoku Tensei: Jobless Reincarnation',
+          romaji: 'Mushoku Tensei: Isekai Ittara Honki Dasu',
+          episodes: 48,
+          score: '8.4',
+          year: 2021,
+          status: 'Finished',
+          genres: ['Adventure', 'Drama', 'Fantasy'],
+          studio: 'Studio Bind',
+          synopsis: 'Seorang pria pengangguran bereinkarnasi di dunia pedang dan sihir sebagai Rudeus Greyrat dengan ingatan kehidupan sebelumnya dan bertekad menjalani hidup barunya sepenuh hati.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-123123123.jpg',
+          youtubeTrailerId: 'k5VxfJpzy1Q'
+        },
+        {
+          id: 101348,
+          title: 'Vinland Saga',
+          romaji: 'VINLAND SAGA',
+          episodes: 48,
+          score: '8.8',
+          year: 2019,
+          status: 'Finished',
+          genres: ['Action', 'Adventure', 'Drama'],
+          studio: 'MAPPA / WIT',
+          synopsis: 'Thorfinn tumbuh di medan perang bangsa Viking demi membalas dendam atas kematian ayahnya sebelum akhirnya mencari arti sejati dari tanah damai Vinland.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-2B1231231231.jpg',
+          youtubeTrailerId: 'f8JrZ7Q_p-8'
+        },
+        {
+          id: 1535,
+          title: 'Death Note',
+          romaji: 'DEATH NOTE',
+          episodes: 37,
+          score: '8.6',
+          year: 2006,
+          status: 'Finished',
+          genres: ['Drama', 'Fantasy', 'Shounen'],
+          studio: 'Madhouse',
+          synopsis: 'Siswa jenius Light Yagami menemukan buku catatan supernatural yang dapat membunuh siapa saja yang namanya ditulis di dalamnya, memicu duel kecerdasan dengan detektif L.',
+          coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-lawCwhzhi962.jpg',
+          youtubeTrailerId: 'NlJZ-YgAt-c'
+        }
+      ];
+
+      const SEEDED_DANMAKU = [
+        { time: 1, text: 'Gas nonton bro! 🔥', color: '#00D4FF' },
+        { time: 3, text: 'Bersih banget tampilannya tanpa iklan pop-up', color: '#4ADE80' },
+        { time: 6, text: 'Hadir tepat waktu demi episode baru!', color: '#FFFFFF' },
+        { time: 9, text: 'Opening-nya gak pernah di-skip sih ini', color: '#FACC15' },
+        { time: 12, text: 'Animasinya mulus parah studio gak main-main', color: '#FFFFFF' },
+        { time: 16, text: 'Siap-siap merinding bentar lagi', color: '#F472B6' },
+        { time: 20, text: 'Visual + soundtrack-nya juara banget', color: '#00D4FF' },
+        { time: 25, text: 'Plot twist bentar lagi tahan napas', color: '#FACC15' },
+        { time: 31, text: 'MVP episode ini sih fix!', color: '#4ADE80' },
+        { time: 38, text: 'Pacing ceritanya pas banget gak bertele-tele', color: '#00D4FF' },
+        { time: 46, text: 'Rewatch berkali-kali masih tetap seru', color: '#F472B6' },
+        { time: 54, text: 'Klimaks mulai masuk nih!', color: '#FACC15' }
+      ];
+
+      /* =====================================================================
+         4. APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        backendUrl: (safeStorage.getItem(STORAGE_KEYS.BACKEND_URL) || DEFAULT_BACKEND_URL).replace(/\/+$/, ''),
+        backendOnline: false,
+        backendLastResponse: 'Belum diuji',
+
+        activeView: 'explore',
+        selectedCategory: 'POPULARITY_DESC',
+        selectedGenre: 'Semua',
+        searchQuery: '',
+        catalogList: [...CURATED_ANIME],
+        currentPage: 1,
+        hasNextPage: true,
+        isLoadingCatalog: false,
+        serverSearchResults: [],
+
+        // Watch Room State
+        currentAnime: null,
+        currentEpisode: 1,
+        selectedRangeIndex: 0,
+        episodeFilterMode: 'all', // 'all' | 'server'
+        playerMode: 'server', // 'server' | 'youtube'
+        serverStreamKind: 'none', // 'none' | 'direct' | 'iframe'
+        hlsInstance: null,
+        isTheater: false,
+        autoNext: true,
+        autoNextTimer: null,
+
+        // Scraped Episodes Mapping
+        matchedBackendSeriesList: [],
+        selectedBackendSeriesUrl: '',
+        scrapedEpisodesMap: {}, // { [epNumber]: { title, url } }
+
+        // Danmaku State
+        danmakuEnabled: true,
+        danmakuOpacity: 0.9,
+        danmakuSpeed: 'normal',
+        danmakuColor: '#FFFFFF',
+        danmakuPool: [],
+        firedDanmakuIds: new Set(),
+        danmakuLanes: new Array(8).fill(0),
+        embedClockSeconds: 0,
+        embedClockInterval: null,
+      };
+
+      /* =====================================================================
+         5. REGISTER EVENT DELEGATION FIRST (IMMEDIATELY RESPONSIVE ON MOBILE)
+         ===================================================================== */
+      document.addEventListener('click', function (event) {
+        try {
+          const trigger = event.target.closest('[data-action]');
+          if (!trigger) return;
+
+          const action = trigger.getAttribute('data-action');
+          const idAttr = trigger.getAttribute('data-id');
+          const valAttr = trigger.getAttribute('data-value');
+
+          switch (action) {
+            case 'go-home': {
+              state.searchQuery = '';
+              state.selectedCategory = 'POPULARITY_DESC';
+              state.selectedGenre = 'Semua';
+              const sInput = document.getElementById('searchInput');
+              if (sInput) sInput.value = '';
+              document.getElementById('clearSearchBtn')?.classList.add('hidden');
+              document.getElementById('serverSearchSection')?.classList.add('hidden');
+              renderCategoryBar();
+              renderGenreBar();
+              switchView('explore');
+              fetchLiveCatalog(true);
+              break;
+            }
+
+            case 'open-backend-modal': {
+              const inp = document.getElementById('backendUrlInput');
+              if (inp) inp.value = state.backendUrl;
+              document.getElementById('backendModal')?.classList.remove('hidden');
+              break;
+            }
+
+            case 'close-backend-modal': {
+              document.getElementById('backendModal')?.classList.add('hidden');
+              break;
+            }
+
+            case 'reset-backend-url': {
+              state.backendUrl = DEFAULT_BACKEND_URL;
+              safeStorage.removeItem(STORAGE_KEYS.BACKEND_URL);
+              const inp = document.getElementById('backendUrlInput');
+              if (inp) inp.value = state.backendUrl;
+              const footerLbl = document.getElementById('footerApiLabel');
+              if (footerLbl) footerLbl.textContent = `Backend: ${state.backendUrl}`;
+              pingBackend();
+              break;
+            }
+
+            case 'switch-view': {
+              if (valAttr) switchView(valAttr);
+              break;
+            }
+
+            case 'clear-search': {
+              state.searchQuery = '';
+              const sInput = document.getElementById('searchInput');
+              if (sInput) sInput.value = '';
+              document.getElementById('clearSearchBtn')?.classList.add('hidden');
+              document.getElementById('serverSearchSection')?.classList.add('hidden');
+              renderCategoryBar();
+              fetchLiveCatalog(true);
+              break;
+            }
+
+            case 'reset-filters': {
+              state.searchQuery = '';
+              state.selectedCategory = 'POPULARITY_DESC';
+              state.selectedGenre = 'Semua';
+              const sInput = document.getElementById('searchInput');
+              if (sInput) sInput.value = '';
+              document.getElementById('clearSearchBtn')?.classList.add('hidden');
+              document.getElementById('serverSearchSection')?.classList.add('hidden');
+              renderCategoryBar();
+              renderGenreBar();
+              fetchLiveCatalog(true);
+              break;
+            }
+
+            case 'select-category': {
+              if (valAttr) {
+                state.selectedCategory = valAttr;
+                renderCategoryBar();
+                fetchLiveCatalog(true);
+              }
+              break;
+            }
+
+            case 'select-genre': {
+              if (valAttr) {
+                state.selectedGenre = valAttr;
+                renderGenreBar();
+                fetchLiveCatalog(true);
+              }
+              break;
+            }
+
+            case 'load-more': {
+              if (!state.hasNextPage || state.isLoadingCatalog) return;
+              state.currentPage += 1;
+              fetchLiveCatalog(false);
+              break;
+            }
+
+            case 'open-anime': {
+              const targetId = Number(idAttr);
+              const anime =
+                state.catalogList.find((a) => a.id === targetId) ||
+                CURATED_ANIME.find((a) => a.id === targetId);
+              if (anime) {
+                openWatchRoom(anime, 1, 0);
+              }
+              break;
+            }
+
+            case 'open-server-result': {
+              const idx = Number(valAttr);
+              const item = state.serverSearchResults[idx];
+              if (item) {
+                let hashId = 700000;
+                for (let i = 0; i < item.url.length; i++) {
+                  hashId = (hashId * 31 + item.url.charCodeAt(i)) | 0;
+                }
+                openWatchRoom(
+                  {
+                    id: Math.abs(hashId),
+                    title: item.title,
+                    romaji: item.title,
+                    episodes: 12,
+                    score: null,
+                    status: 'Sub Indo',
+                    genres: ['Sub Indo'],
+                    studio: 'Wysnime Server',
+                    synopsis: `Rilis langsung dari server Sub Indo untuk "${item.title}".`,
+                    coverImage: item.poster || '',
+                    directBackendUrl: item.url,
+                  },
+                  1,
+                  0
+                );
+              }
+              break;
+            }
+
+            case 'back-to-catalog': {
+              switchView('explore');
+              break;
+            }
+
+            case 'toggle-theater': {
+              state.isTheater = !state.isTheater;
+              const pCol = document.getElementById('watchPrimaryCol');
+              const sCol = document.getElementById('watchSecondaryCol');
+              const label = document.getElementById('theaterBtnLabel');
+              if (state.isTheater) {
+                pCol?.classList.replace('lg:col-span-8', 'lg:col-span-12');
+                sCol?.classList.replace('lg:col-span-4', 'lg:col-span-12');
+                if (label) label.textContent = 'Keluar Teater';
+              } else {
+                pCol?.classList.replace('lg:col-span-12', 'lg:col-span-8');
+                sCol?.classList.replace('lg:col-span-12', 'lg:col-span-4');
+                if (label) label.textContent = 'Mode Teater';
+              }
+              break;
+            }
+
+            case 'set-player-mode': {
+              if (valAttr) setPlayerMode(valAttr);
+              break;
+            }
+
+            case 'retry-stream': {
+              if (state.matchedBackendSeriesList.length === 0 && state.currentAnime) {
+                resolveBackendEpisodesForAnime(state.currentAnime, state.currentEpisode, 0);
+              } else {
+                selectEpisode(state.currentEpisode, 0);
+              }
+              break;
+            }
+
+            case 'set-ep-filter': {
+              if (valAttr) {
+                state.episodeFilterMode = valAttr;
+                updateEpisodeFilterTabsUI();
+                renderEpisodeSelector();
+              }
+              break;
+            }
+
+            case 'prev-episode': {
+              if (state.currentEpisode > 1) {
+                const target = state.currentEpisode - 1;
+                state.selectedRangeIndex = Math.floor((target - 1) / EPISODE_RANGE_SIZE);
+                selectEpisode(target, 0);
+              }
+              break;
+            }
+
+            case 'next-episode': {
+              const total = getTotalEpisodes(state.currentAnime);
+              if (state.currentEpisode < total) {
+                const target = state.currentEpisode + 1;
+                state.selectedRangeIndex = Math.floor((target - 1) / EPISODE_RANGE_SIZE);
+                selectEpisode(target, 0);
+              }
+              break;
+            }
+
+            case 'toggle-autonext': {
+              state.autoNext = !state.autoNext;
+              const toggleBtn = document.getElementById('autoNextToggle');
+              const knob = document.getElementById('autoNextKnob');
+              toggleBtn?.setAttribute('aria-checked', String(state.autoNext));
+              if (state.autoNext) {
+                toggleBtn?.classList.add('bg-wcyan');
+                toggleBtn?.classList.remove('bg-slateborder');
+                knob?.classList.add('translate-x-5');
+              } else {
+                toggleBtn?.classList.remove('bg-wcyan');
+                toggleBtn?.classList.add('bg-slateborder');
+                knob?.classList.remove('translate-x-5');
+                clearAutoNextTimer();
+              }
+              break;
+            }
+
+            case 'cancel-autonext': {
+              clearAutoNextTimer();
+              break;
+            }
+
+            case 'toggle-play': {
+              const video = document.getElementById('hlsVideo');
+              if (!video) break;
+              if (video.paused) {
+                video.play().catch(function () {});
+              } else {
+                video.pause();
+              }
+              break;
+            }
+
+            case 'skip-backward': {
+              const video = document.getElementById('hlsVideo');
+              if (video) video.currentTime = Math.max(0, (video.currentTime || 0) - 10);
+              break;
+            }
+
+            case 'skip-forward': {
+              const video = document.getElementById('hlsVideo');
+              if (video) video.currentTime = Math.min(video.duration || 0, (video.currentTime || 0) + 10);
+              break;
+            }
+
+            case 'toggle-mute': {
+              const video = document.getElementById('hlsVideo');
+              if (!video) break;
+              video.muted = !video.muted;
+              const muted = video.muted || video.volume === 0;
+              document.getElementById('volHighIcon')?.classList.toggle('hidden', muted);
+              document.getElementById('volMuteIcon')?.classList.toggle('hidden', !muted);
+              break;
+            }
+
+            case 'toggle-pip': {
+              const video = document.getElementById('hlsVideo');
+              if (!video) break;
+              if (document.pictureInPictureElement) {
+                document.exitPictureInPicture().catch(function () {});
+              } else if (video.requestPictureInPicture) {
+                video.requestPictureInPicture().catch(function () {
+                  showToast('Mode PiP tidak didukung di perangkat ini', 'warn');
+                });
+              }
+              break;
+            }
+
+            case 'toggle-fullscreen': {
+              const stage = document.getElementById('videoStage');
+              if (!stage) break;
+              if (!document.fullscreenElement) {
+                if (stage.requestFullscreen) stage.requestFullscreen().catch(function () {});
+              } else if (document.exitFullscreen) {
+                document.exitFullscreen().catch(function () {});
+              }
+              break;
+            }
+
+            case 'toggle-danmaku': {
+              state.danmakuEnabled = !state.danmakuEnabled;
+              const layer = document.getElementById('danmakuLayer');
+              const btn = document.getElementById('danmakuToggleBtn');
+              const dot = document.getElementById('danmakuDot');
+              const lbl = document.getElementById('danmakuToggleLabel');
+
+              if (state.danmakuEnabled) {
+                layer?.classList.remove('hidden');
+                if (btn)
+                  btn.className =
+                    'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-wcyan/15 border border-wcyan/45 text-wcyan text-xs font-semibold transition-colors min-h-[38px]';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-wcyan pointer-events-none';
+                if (lbl) lbl.textContent = 'Danmaku ON';
+              } else {
+                layer?.classList.add('hidden');
+                if (layer) layer.innerHTML = '';
+                if (btn)
+                  btn.className =
+                    'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian border border-slateborder text-slate-400 text-xs font-medium transition-colors min-h-[38px]';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-500 pointer-events-none';
+                if (lbl) lbl.textContent = 'Danmaku OFF';
+              }
+              break;
+            }
+
+            case 'pick-danmaku-color': {
+              if (!valAttr) break;
+              state.danmakuColor = valAttr;
+              document.querySelectorAll('.danmaku-color-btn').forEach((b) => {
+                b.classList.remove('ring-2', 'ring-wcyan', 'ring-offset-2', 'ring-offset-slatecard');
+                b.classList.add('opacity-75');
+              });
+              trigger.classList.add('ring-2', 'ring-wcyan', 'ring-offset-2', 'ring-offset-slatecard');
+              trigger.classList.remove('opacity-75');
+              break;
+            }
+
+            case 'toggle-manual-drawer': {
+              const body = document.getElementById('manualDrawerBody');
+              const chev = document.getElementById('manualDrawerChevron');
+              const isHidden = body?.classList.toggle('hidden');
+              if (chev) chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+              break;
+            }
+
+            case 'open-manual-drawer': {
+              const body = document.getElementById('manualDrawerBody');
+              const chev = document.getElementById('manualDrawerChevron');
+              body?.classList.remove('hidden');
+              if (chev) chev.style.transform = 'rotate(180deg)';
+              document.getElementById('customStreamInput')?.focus();
+              break;
+            }
+
+            case 'select-ep-range': {
+              state.selectedRangeIndex = Number(valAttr || 0);
+              renderEpisodeSelector();
+              break;
+            }
+
+            case 'select-episode': {
+              const ep = Number(valAttr || 1);
+              selectEpisode(ep, 0);
+              break;
+            }
+
+            case 'toggle-watchlist': {
+              toggleWatchlist();
+              break;
+            }
+
+            case 'resume-continue': {
+              const targetId = Number(idAttr);
+              const list = loadJSON(STORAGE_KEYS.CONTINUE, []);
+              const entry = list.find((i) => i.animeId === targetId);
+              if (entry) {
+                openWatchRoom(
+                  entry.animeData || { id: entry.animeId, title: entry.title, coverImage: entry.image },
+                  entry.episode,
+                  entry.progressSeconds || 0
+                );
+              }
+              break;
+            }
+
+            case 'remove-continue': {
+              const targetId = Number(idAttr);
+              const updated = loadJSON(STORAGE_KEYS.CONTINUE, []).filter((i) => i.animeId !== targetId);
+              saveJSON(STORAGE_KEYS.CONTINUE, updated);
+              updateLibraryBadges();
+              renderContinueView();
+              showToast('Riwayat dihapus');
+              break;
+            }
+
+            case 'clear-continue': {
+              saveJSON(STORAGE_KEYS.CONTINUE, []);
+              updateLibraryBadges();
+              renderContinueView();
+              showToast('Semua riwayat dibersihkan');
+              break;
+            }
+
+            case 'open-saved-watchlist': {
+              const targetId = Number(idAttr);
+              const list = loadJSON(STORAGE_KEYS.WATCHLIST, []);
+              const entry = list.find((i) => i.animeId === targetId);
+              if (entry) {
+                openWatchRoom(
+                  entry.animeData || { id: entry.animeId, title: entry.title, coverImage: entry.image },
+                  1,
+                  0
+                );
+              }
+              break;
+            }
+
+            case 'remove-watchlist': {
+              const targetId = Number(idAttr);
+              const updated = loadJSON(STORAGE_KEYS.WATCHLIST, []).filter((i) => i.animeId !== targetId);
+              saveJSON(STORAGE_KEYS.WATCHLIST, updated);
+              updateLibraryBadges();
+              renderWatchlistView();
+              showToast('Dihapus dari Watchlist');
+              break;
+            }
+
+            default:
+              break;
+          }
+        } catch (err) {
+          console.error('Click handler error:', err);
+        }
+      });
+
+      /* =====================================================================
+         6. HELPER UTILITIES
+         ===================================================================== */
+      function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTime(seconds) {
+        const s = Number(seconds);
+        if (!Number.isFinite(s) || s < 0) return '00:00';
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = Math.floor(s % 60);
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+        return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+      }
+
+      function showToast(message, type) {
+        try {
+          const container = document.getElementById('toastContainer');
+          if (!container) return;
+
+          const toast = document.createElement('div');
+          const borderCls =
+            type === 'success'
+              ? 'border-wcyan/60 text-wcyan'
+              : type === 'warn'
+              ? 'border-amber-400/50 text-amber-300'
+              : 'border-slateborder text-slate-100';
+
+          toast.className = `bg-slatecard/95 backdrop-blur-md border ${borderCls} rounded-xl px-3.5 py-2.5 text-xs font-medium shadow-lg animate-fade-in`;
+          toast.textContent = message;
+          container.appendChild(toast);
+
+          setTimeout(function () {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.2s ease';
+            setTimeout(function () {
+              toast.remove();
+            }, 220);
+          }, 2500);
+        } catch (e) {}
+      }
+
+      function fetchWithTimeout(url, options, timeoutMs) {
+        const opts = options || {};
+        const ms = timeoutMs || 12000;
+        if (typeof AbortController !== 'undefined') {
+          const controller = new AbortController();
+          const timer = setTimeout(function () {
+            controller.abort();
+          }, ms);
+          return fetch(url, { ...opts, signal: controller.signal }).finally(function () {
+            clearTimeout(timer);
+          });
+        }
+        return fetch(url, opts);
+      }
+
+      /* =====================================================================
+         7. BACKEND HEALTH PING
+         ===================================================================== */
+      async function pingBackend() {
+        const dot = document.getElementById('backendStatusDot');
+        const text = document.getElementById('backendStatusText');
+        const shortText = document.getElementById('backendStatusShort');
+        const modalDot = document.getElementById('modalBackendDot');
+        const modalResp = document.getElementById('modalBackendResponse');
+
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        if (text) text.textContent = 'Cek API...';
+
+        try {
+          const res = await fetchWithTimeout(`${state.backendUrl}/`, {}, 8000);
+          const json = await res.json();
+
+          if (res.ok) {
+            state.backendOnline = true;
+            state.backendLastResponse = JSON.stringify(json, null, 2);
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            if (text) text.textContent = 'API Online';
+            if (shortText) shortText.textContent = 'Online';
+            if (modalDot) modalDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+            if (modalResp) modalResp.textContent = state.backendLastResponse;
+            return true;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          state.backendOnline = false;
+          state.backendLastResponse = `Tidak terjangkau (${err && err.message ? err.message : 'Offline'}).\nKatalog tetap berjalan normal dengan mode fallback.`;
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          if (text) text.textContent = 'API Offline';
+          if (shortText) shortText.textContent = 'Offline';
+          if (modalDot) modalDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+          if (modalResp) modalResp.textContent = state.backendLastResponse;
+          return false;
+        }
+      }
+
+      /* =====================================================================
+         8. VIEW NAVIGATION & LIBRARY BADGES
+         ===================================================================== */
+      function switchView(viewName) {
+        state.activeView = viewName;
+
+        const views = {
+          explore: document.getElementById('exploreView'),
+          watch: document.getElementById('watchView'),
+          continue: document.getElementById('continueView'),
+          watchlist: document.getElementById('watchlistView'),
+        };
+
+        Object.entries(views).forEach(function ([key, el]) {
+          if (el) el.classList.toggle('hidden', key !== viewName);
+        });
+
+        if (viewName !== 'watch') {
+          pauseAllPlayers();
+          clearAutoNextTimer();
+        }
+
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          const targetNav = btn.getAttribute('data-nav');
+          const isMobileBtn = btn.classList.contains('flex-col');
+          if (targetNav === viewName) {
+            if (isMobileBtn) {
+              btn.className =
+                'nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition-all bg-slatehover text-white border border-wcyan/45 min-h-[46px]';
+            } else {
+              btn.className =
+                'nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slatehover text-white border border-slateborder flex items-center gap-1.5';
+            }
+          } else {
+            if (isMobileBtn) {
+              btn.className =
+                'nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-medium flex flex-col items-center justify-center gap-1 transition-all text-slate-400 border border-slateborder relative min-h-[46px]';
+            } else {
+              btn.className =
+                'nav-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5';
+            }
+          }
+        });
+
+        if (viewName === 'continue') renderContinueView();
+        if (viewName === 'watchlist') renderWatchlistView();
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {}
+      }
+
+      function updateLibraryBadges() {
+        const contList = loadJSON(STORAGE_KEYS.CONTINUE, []);
+        const watchList = loadJSON(STORAGE_KEYS.WATCHLIST, []);
+
+        [
+          document.getElementById('continueBadgeDesktop'),
+          document.getElementById('continueBadgeMobile'),
+        ].forEach(function (el) {
+          if (!el) return;
+          el.textContent = String(contList.length);
+          el.classList.toggle('hidden', contList.length === 0);
+        });
+
+        [
+          document.getElementById('watchlistBadgeDesktop'),
+          document.getElementById('watchlistBadgeMobile'),
+        ].forEach(function (el) {
+          if (!el) return;
+          el.textContent = String(watchList.length);
+          el.classList.toggle('hidden', watchList.length === 0);
+        });
+      }
+
+      /* =====================================================================
+         9. CATALOG RENDERERS (CATEGORIES, GENRES, ANIME CARDS, SERVER SEARCH)
+         ===================================================================== */
+      function renderCategoryBar() {
+        const bar = document.getElementById('categoryBar');
+        if (!bar) return;
+
+        bar.innerHTML = CATEGORIES.map(function (cat) {
+          const active = state.selectedCategory === cat.id && !state.searchQuery.trim();
+          return `
+            <button
+              type="button"
+              data-action="select-category"
+              data-value="${cat.id}"
+              class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all min-h-[40px] ${
+                active
+                  ? 'bg-wcyan/20 text-white border-wcyan/55 shadow-sm'
+                  : 'bg-slatecard text-slate-400 border-slateborder hover:text-white hover:bg-slatehover'
+              }"
+            >
+              ${escapeHTML(cat.label)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderGenreBar() {
+        const bar = document.getElementById('genreBar');
+        if (!bar) return;
+
+        bar.innerHTML = GENRES.map(function (genreName) {
+          const active = state.selectedGenre === genreName;
+          return `
+            <button
+              type="button"
+              data-action="select-genre"
+              data-value="${escapeHTML(genreName)}"
+              class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all min-h-[38px] ${
+                active
+                  ? 'bg-wcyan/15 text-wcyan border-wcyan/45 font-semibold'
+                  : 'bg-slatecard/70 text-slate-400 border-slateborder hover:text-white hover:bg-slatehover'
+              }"
+            >
+              ${escapeHTML(genreName)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function filterLocalCuratedAnime() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const genre = state.selectedGenre;
+        const cat = state.selectedCategory;
+
+        let list = CURATED_ANIME.filter(function (anime) {
+          const matchesQuery =
+            !q ||
+            anime.title.toLowerCase().includes(q) ||
+            (anime.romaji && anime.romaji.toLowerCase().includes(q));
+
+          const matchesGenre =
+            !genre ||
+            genre === 'Semua' ||
+            (anime.genres && anime.genres.some(function (g) {
+              return g.toLowerCase() === genre.toLowerCase();
+            }));
+
+          const matchesCat =
+            cat !== 'RELEASING' || q || anime.status.toLowerCase() === 'releasing';
+
+          return matchesQuery && matchesGenre && matchesCat;
+        });
+
+        if (!q && cat === 'SCORE_DESC') {
+          list = [...list].sort(function (a, b) {
+            return Number(b.score || 0) - Number(a.score || 0);
+          });
+        }
+
+        return list;
+      }
+
+      function renderAnimeGrid() {
+        const grid = document.getElementById('animeGrid');
+        const emptyState = document.getElementById('emptyCatalogState');
+        const loadMoreWrap = document.getElementById('loadMoreContainer');
+        const countLabel = document.getElementById('catalogCountLabel');
+        if (!grid) return;
+
+        if (!state.catalogList.length) {
+          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          loadMoreWrap?.classList.add('hidden');
+          emptyState?.classList.remove('hidden');
+          return;
+        }
+
+        emptyState?.classList.add('hidden');
+        grid.classList.remove('hidden');
+
+        grid.innerHTML = state.catalogList
+          .map(function (anime) {
+            const score = anime.score ? `★ ${anime.score}` : '★ N/A';
+            const epText = anime.episodes ? `${anime.episodes} Ep` : 'Ongoing';
+            const mainGenre = anime.genres && anime.genres[0] ? anime.genres[0] : 'Anime';
+            const safeTitle = escapeHTML(anime.title);
+            const imgHtml = anime.coverImage
+              ? `<img src="${escapeHTML(anime.coverImage)}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.style.display='none';" class="absolute inset-0 w-full h-full object-cover z-10 group-hover:scale-105 transition-transform duration-300" />`
+              : '';
+
+            return `
+              <article
+                data-action="open-anime"
+                data-id="${anime.id}"
+                class="group bg-slatecard hover:bg-slatehover border border-slateborder hover:border-wcyan/55 rounded-2xl overflow-hidden transition-all duration-200 flex flex-col"
+              >
+                <div class="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-slatehover via-slatecard to-obsidian">
+                  <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center select-none pointer-events-none">
+                    <div class="w-10 h-10 rounded-xl bg-wcyan/15 border border-wcyan/30 flex items-center justify-center mb-2">
+                      <svg class="w-5 h-5 text-wcyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6.5L7.5 18.5L12 9.5L16.5 18.5L21 6.5" />
+                      </svg>
+                    </div>
+                    <p class="text-xs font-bold text-slate-200 line-clamp-3 leading-snug">${safeTitle}</p>
+                    <span class="mt-1.5 text-[10px] text-wcyan/85 font-medium">${escapeHTML(anime.studio || 'Wysnime')}</span>
+                  </div>
+
+                  ${imgHtml}
+
+                  <div class="absolute inset-x-0 top-0 z-20 p-2.5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
+                    <span class="px-2 py-0.5 rounded-lg bg-obsidian/85 backdrop-blur-sm border border-white/10 text-[11px] font-semibold text-amber-300">
+                      ${score}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-obsidian/85 backdrop-blur-sm border border-white/10 text-[11px] font-medium text-slate-200">
+                      ${epText}
+                    </span>
+                  </div>
+
+                  <div class="absolute inset-0 z-20 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                    <div class="w-11 h-11 rounded-full bg-wcyan text-obsidian flex items-center justify-center shadow-lg">
+                      <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-3 flex-1 flex flex-col justify-between gap-1.5 pointer-events-none">
+                  <h2 class="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-wcyan transition-colors line-clamp-2 leading-snug">
+                    ${safeTitle}
+                  </h2>
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="truncate">${escapeHTML(mainGenre)}</span>
+                    <span class="text-wcyan font-medium shrink-0">Sub Indo</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        if (countLabel) {
+          countLabel.textContent = `Menampilkan ${state.catalogList.length} anime`;
+        }
+        if (loadMoreWrap) {
+          loadMoreWrap.classList.toggle('hidden', !state.hasNextPage);
+        }
+      }
+
+      async function searchBackendDirectly(query) {
+        const section = document.getElementById('serverSearchSection');
+        const strip = document.getElementById('serverSearchStrip');
+        const countEl = document.getElementById('serverSearchCount');
+        const q = query.trim();
+
+        if (!q) {
+          state.serverSearchResults = [];
+          section?.classList.add('hidden');
+          return;
+        }
+
+        section?.classList.remove('hidden');
+        if (countEl) countEl.textContent = 'Mencari di server...';
+        if (strip) {
+          strip.innerHTML = `<div class="text-xs text-slate-400 py-2">Mencari "${escapeHTML(q)}" di server Sub Indo...</div>`;
+        }
+
+        try {
+          const res = await fetchWithTimeout(
+            `${state.backendUrl}/search?q=${encodeURIComponent(q)}`,
+            {},
+            12000
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const results = Array.isArray(data.results) ? data.results : [];
+          state.serverSearchResults = results;
+
+          if (!results.length) {
+            if (countEl) countEl.textContent = '0 hasil';
+            if (strip) {
+              strip.innerHTML = `<div class="text-xs text-slate-500 py-1.5">Belum ada hasil langsung di server untuk "${escapeHTML(q)}".</div>`;
+            }
+            return;
+          }
+
+          if (countEl) countEl.textContent = `${results.length} rilis ditemukan`;
+          if (strip) {
+            strip.innerHTML = results
+              .map(function (item, idx) {
+                const imgHtml = item.poster
+                  ? `<img src="${escapeHTML(item.poster)}" alt="${escapeHTML(item.title)}" onerror="this.onerror=null;this.style.display='none';" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-obsidian" />`
+                  : `<div class="w-10 h-14 rounded-lg bg-obsidian border border-slateborder flex items-center justify-center shrink-0 text-[10px] text-wcyan font-bold">W</div>`;
+                return `
+                  <button
+                    type="button"
+                    data-action="open-server-result"
+                    data-value="${idx}"
+                    class="shrink-0 max-w-[260px] flex items-center gap-2.5 p-2 rounded-xl bg-obsidian hover:bg-slatehover border border-slateborder hover:border-wcyan/50 text-left transition-all min-h-[56px]"
+                  >
+                    ${imgHtml}
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-slate-100 line-clamp-2 leading-snug">${escapeHTML(item.title)}</p>
+                      <span class="inline-block mt-1 text-[10px] text-wcyan font-medium">Putar Langsung &rarr;</span>
+                    </div>
+                  </button>
+                `;
+              })
+              .join('');
+          }
+        } catch (err) {
+          if (countEl) countEl.textContent = 'Server Sibuk';
+          if (strip) {
+            strip.innerHTML = `<div class="text-xs text-slate-500 py-1.5">Server scraper tidak merespons. Pilih dari katalog di bawah.</div>`;
+          }
+        }
+      }
+
+      /* =====================================================================
+         10. ANILIST GRAPHQL + JIKAN V4 CATALOG FETCHING
+         ===================================================================== */
+      function normalizeAniListMedia(media) {
+        const title =
+          (media.title && (media.title.english || media.title.romaji || media.title.native)) || 'Untitled';
+        const romaji = (media.title && media.title.romaji) || title;
+        const score = media.averageScore ? (media.averageScore / 10).toFixed(1) : null;
+        let episodes = media.episodes;
+        if (!episodes && media.nextAiringEpisode && media.nextAiringEpisode.episode) {
+          episodes = Math.max(1, media.nextAiringEpisode.episode - 1);
+        }
+        return {
+          id: media.id,
+          title,
+          romaji,
+          episodes: episodes || 12,
+          score,
+          year: media.seasonYear || null,
+          status: media.status || 'Releasing',
+          genres: Array.isArray(media.genres) ? media.genres : [],
+          studio:
+            media.studios && media.studios.nodes && media.studios.nodes[0]
+              ? media.studios.nodes[0].name
+              : 'Studio',
+          synopsis: media.description || 'Sinopsis belum tersedia untuk judul ini.',
+          coverImage:
+            (media.coverImage && (media.coverImage.extraLarge || media.coverImage.large)) || '',
+          youtubeTrailerId:
+            media.trailer && media.trailer.site === 'youtube' && media.trailer.id
+              ? media.trailer.id
+              : null,
+        };
+      }
+
+      function normalizeJikanMedia(item) {
+        return {
+          id: item.mal_id,
+          title: item.title_english || item.title || 'Untitled',
+          romaji: item.title || 'Untitled',
+          episodes: item.episodes || 12,
+          score: item.score ? Number(item.score).toFixed(1) : null,
+          year: item.year || null,
+          status: item.status || 'Airing',
+          genres: Array.isArray(item.genres)
+            ? item.genres.map(function (g) {
+                return g.name;
+              })
+            : [],
+          studio: item.studios && item.studios[0] ? item.studios[0].name : 'Studio',
+          synopsis: item.synopsis || 'Sinopsis belum tersedia untuk judul ini.',
+          coverImage:
+            (item.images &&
+              item.images.jpg &&
+              (item.images.jpg.large_image_url || item.images.jpg.image_url)) ||
+            '',
+          youtubeTrailerId: (item.trailer && item.trailer.youtube_id) || null,
+        };
+      }
+
+      async function queryAniListPage(page) {
+        const q = state.searchQuery.trim();
+        const catObj =
+          CATEGORIES.find(function (c) {
+            return c.id === state.selectedCategory;
+          }) || CATEGORIES[0];
+
+        const query = `
+          query ($page: Int, $perPage: Int, $search: String, $sort: [MediaSort], $genre: String, $tag: String, $status: MediaStatus) {
+            Page(page: $page, perPage: $perPage) {
+              pageInfo { hasNextPage }
+              media(type: ANIME, search: $search, sort: $sort, genre: $genre, tag: $tag, status: $status, isAdult: false) {
+                id
+                title { romaji english native }
+                coverImage { extraLarge large }
+                description(asHtml: false)
+                episodes
+                nextAiringEpisode { episode }
+                status
+                averageScore
+                seasonYear
+                genres
+                studios(isMain: true) { nodes { name } }
+                trailer { id site }
+              }
+            }
+          }
+        `;
+
+        const variables = { page, perPage: 24 };
+        if (q) {
+          variables.search = q;
+          variables.sort = ['SEARCH_MATCH', 'POPULARITY_DESC'];
+        } else {
+          variables.sort = [catObj.status ? 'POPULARITY_DESC' : catObj.id];
+          if (catObj.status) variables.status = catObj.status;
+        }
+
+        if (state.selectedGenre && state.selectedGenre !== 'Semua') {
+          if (state.selectedGenre === 'Shounen') {
+            variables.tag = 'Shounen';
+          } else {
+            variables.genre = state.selectedGenre;
+          }
+        }
+
+        const res = await fetchWithTimeout(
+          ANILIST_ENDPOINT,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ query, variables }),
+          },
+          7500
+        );
+
+        if (!res.ok) throw new Error('AniList HTTP error');
+        const json = await res.json();
+        if (!json || !json.data || !json.data.Page || !json.data.Page.media) {
+          throw new Error('AniList invalid payload');
+        }
+
+        return {
+          items: json.data.Page.media.map(normalizeAniListMedia),
+          hasNextPage: Boolean(json.data.Page.pageInfo && json.data.Page.pageInfo.hasNextPage),
+        };
+      }
+
+      async function queryJikanFallbackPage(page) {
+        const q = state.searchQuery.trim();
+        let url = `https://api.jikan.moe/v4/anime?page=${page}&limit=24&sfw=true`;
+        if (q) {
+          url += `&q=${encodeURIComponent(q)}`;
+        } else if (state.selectedCategory === 'RELEASING') {
+          url = `https://api.jikan.moe/v4/top/anime?filter=airing&page=${page}&limit=24`;
+        } else if (state.selectedCategory === 'SCORE_DESC') {
+          url = `https://api.jikan.moe/v4/top/anime?page=${page}&limit=24`;
+        } else {
+          url = `https://api.jikan.moe/v4/top/anime?filter=bypopularity&page=${page}&limit=24`;
+        }
+
+        const res = await fetchWithTimeout(url, {}, 7500);
+        if (!res.ok) throw new Error('Jikan HTTP error');
+        const json = await res.json();
+        if (!Array.isArray(json.data)) throw new Error('Jikan invalid payload');
+
+        return {
+          items: json.data.map(normalizeJikanMedia),
+          hasNextPage: Boolean(json.pagination && json.pagination.has_next_page),
+        };
+      }
+
+      function mergeUniqueAnime(baseList, incomingList) {
+        const seenIds = new Set(baseList.map((item) => item.id));
+        const seenTitles = new Set(baseList.map((item) => item.title.toLowerCase()));
+        const merged = [...baseList];
+
+        incomingList.forEach(function (item) {
+          const normTitle = item.title.toLowerCase();
+          if (!seenIds.has(item.id) && !seenTitles.has(normTitle)) {
+            seenIds.add(item.id);
+            seenTitles.add(normTitle);
+            merged.push(item);
+          }
+        });
+        return merged;
+      }
+
+      async function fetchLiveCatalog(reset) {
+        const shouldReset = reset !== false;
+        if (state.isLoadingCatalog) return;
+        state.isLoadingCatalog = true;
+
+        const heading = document.getElementById('catalogHeading');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const loadMoreText = document.getElementById('loadMoreText');
+        const statusDot = document.getElementById('apiStatusDot');
+        const statusText = document.getElementById('apiStatusText');
+
+        const q = state.searchQuery.trim();
+        const catObj =
+          CATEGORIES.find(function (c) {
+            return c.id === state.selectedCategory;
+          }) || CATEGORIES[0];
+
+        if (heading) {
+          if (q) {
+            heading.textContent = `Hasil Pencarian: "${q}"`;
+          } else if (state.selectedGenre !== 'Semua') {
+            heading.textContent = `${catObj.label} • ${state.selectedGenre}`;
+          } else {
+            heading.textContent = `Anime ${catObj.label}`;
+          }
+        }
+
+        if (shouldReset) {
+          state.currentPage = 1;
+          state.catalogList = filterLocalCuratedAnime();
+          renderAnimeGrid();
+        } else if (loadMoreBtn && loadMoreText) {
+          loadMoreBtn.disabled = true;
+          loadMoreText.textContent = 'Memuat anime...';
+        }
+
+        try {
+          const live = await queryAniListPage(state.currentPage);
+          state.hasNextPage = live.hasNextPage;
+          state.catalogList = shouldReset
+            ? mergeUniqueAnime(filterLocalCuratedAnime(), live.items)
+            : mergeUniqueAnime(state.catalogList, live.items);
+
+          if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (statusText) statusText.textContent = 'AniList + Katalog Lokal';
+        } catch (err1) {
+          try {
+            const backup = await queryJikanFallbackPage(state.currentPage);
+            state.hasNextPage = backup.hasNextPage;
+            state.catalogList = shouldReset
+              ? mergeUniqueAnime(filterLocalCuratedAnime(), backup.items)
+              : mergeUniqueAnime(state.catalogList, backup.items);
+
+            if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-sky-400';
+            if (statusText) statusText.textContent = 'Jikan API + Katalog Lokal';
+          } catch (err2) {
+            state.hasNextPage = false;
+            if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+            if (statusText) statusText.textContent = 'Katalog Lokal Aktif';
+          }
+        }
+
+        state.isLoadingCatalog = false;
+        if (loadMoreBtn && loadMoreText) {
+          loadMoreBtn.disabled = false;
+          loadMoreText.textContent = 'Muat Lebih Banyak';
+        }
+        renderAnimeGrid();
+      }
+
+      /* =====================================================================
+         11. BACKEND EPISODE & STREAM RESOLVER (`https://wysnime-backend.vercel.app`)
+         ===================================================================== */
+      function parseEpisodeNumberFromTitle(epTitle, fallbackIndex) {
+        if (!epTitle) return fallbackIndex;
+        const lower = epTitle.toLowerCase();
+        const markers = ['episode ', 'episode', 'eps. ', 'eps.', 'eps ', 'ep. ', 'ep.', 'ep '];
+        for (let i = 0; i < markers.length; i++) {
+          const pos = lower.indexOf(markers[i]);
+          if (pos !== -1) {
+            const after = lower.slice(pos + markers[i].length).trim();
+            let digits = '';
+            for (let j = 0; j < after.length; j++) {
+              const ch = after[j];
+              if (ch >= '0' && ch <= '9') {
+                digits += ch;
+              } else if (digits.length > 0) {
+                break;
+              }
+            }
+            if (digits.length > 0) {
+              const num = parseInt(digits, 10);
+              if (num > 0 && num < 5000) return num;
+            }
+          }
+        }
+        return fallbackIndex;
+      }
+
+      function scoreBackendSeriesMatch(candidateTitle, anime) {
+        const cand = candidateTitle.toLowerCase();
+        const targetEn = (anime.title || '').toLowerCase();
+        const targetRo = (anime.romaji || '').toLowerCase();
+
+        let score = 0;
+        if ((targetEn && cand.includes(targetEn)) || (targetRo && cand.includes(targetRo))) {
+          score += 50;
+        }
+
+        // Cocokkan nomor season: jangan pilih Season 2 kalau yang dicari season 1
+        const seasonOf = function (t) {
+          const m =
+            /season\s*(\d+)/.exec(t) ||
+            /(\d+)(?:st|nd|rd|th)\s*season/.exec(t) ||
+            /\bs(\d+)\b/.exec(t) ||
+            /\bpart\s*(\d+)/.exec(t);
+          return m ? parseInt(m[1], 10) : 1;
+        };
+        const targetSeason = Math.max(seasonOf(targetEn), seasonOf(targetRo));
+        const candSeason = seasonOf(cand);
+        if (candSeason !== targetSeason) score -= 60;
+        // Judul batch "(Episode 1 - 170)" biasanya season awal yang lengkap
+        if (targetSeason === 1 && /episode\s*1\s*[-–—]/.test(cand)) score += 15;
+
+        const specialWords = ['ova', 'movie', 'special', 'recap'];
+        const targetCombined = `${targetEn} ${targetRo}`;
+        const targetIsSpecial = specialWords.some((w) => targetCombined.includes(w));
+        const candIsSpecial = specialWords.some((w) => cand.includes(w));
+        if (!targetIsSpecial && candIsSpecial) {
+          score -= 35;
+        }
+
+        const tokens = targetCombined.split(' ').filter((t) => t.length > 2);
+        tokens.forEach(function (tok) {
+          if (cand.includes(tok)) score += 8;
+        });
+
+        return score;
+      }
+
+      function updateBackendLookupBar(text) {
+        const el = document.getElementById('backendLookupBar');
+        if (el) el.textContent = text;
+      }
+
+      async function resolveBackendEpisodesForAnime(anime, episodeToPlay, resumeSeconds) {
+        const countBadge = document.getElementById('scrapedEpCountBadge');
+        const seriesBox = document.getElementById('matchedSeriesBox');
+        const seriesSelect = document.getElementById('matchedSeriesSelect');
+        const filterRow = document.getElementById('epFilterToggleRow');
+
+        state.matchedBackendSeriesList = [];
+        state.selectedBackendSeriesUrl = '';
+        state.scrapedEpisodesMap = {};
+        state.episodeFilterMode = 'all';
+        updateEpisodeFilterTabsUI();
+
+        if (countBadge) {
+          countBadge.className =
+            'px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30';
+          countBadge.textContent = 'Mencari...';
+        }
+        seriesBox?.classList.add('hidden');
+        filterRow?.classList.add('hidden');
+
+        updateBackendLookupBar('Mencari di server Sub Indo...');
+        showPlayerStatusOverlay(
+          true,
+          'Mencari di server Sub Indo...',
+          `Mencari "${anime.title}" di server Wysnime`,
+          false
+        );
+
+        try {
+          if (anime.directBackendUrl) {
+            state.matchedBackendSeriesList = [{ title: anime.title, url: anime.directBackendUrl }];
+            state.selectedBackendSeriesUrl = anime.directBackendUrl;
+            await loadEpisodesFromBackendSeriesUrl(
+              anime.directBackendUrl,
+              episodeToPlay,
+              resumeSeconds
+            );
+            return;
+          }
+
+          const candidates = [];
+          if (anime.title) candidates.push(anime.title);
+          if (anime.romaji && anime.romaji.toLowerCase() !== anime.title.toLowerCase()) {
+            candidates.push(anime.romaji);
+          }
+          const shortBase = (anime.title || '').split(':')[0].trim();
+          if (shortBase && shortBase.length >= 4 && !candidates.includes(shortBase)) {
+            candidates.push(shortBase);
+          }
+
+          let foundResults = [];
+          for (let i = 0; i < candidates.length; i++) {
+            const q = candidates[i];
+            const res = await fetchWithTimeout(
+              `${state.backendUrl}/search?q=${encodeURIComponent(q)}`,
+              {},
+              13000
+            );
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (Array.isArray(json.results) && json.results.length > 0) {
+              foundResults = json.results;
+              break;
+            }
+          }
+
+          if (!foundResults.length) {
+            if (countBadge) {
+              countBadge.className =
+                'px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slatehover text-slate-400 border border-slateborder';
+              countBadge.textContent = '0 Ep Server';
+            }
+            updateBackendLookupBar('Belum tersedia di server Sub Indo');
+            showPlayerStatusOverlay(
+              false,
+              'Anime belum tersedia di server Sub Indo',
+              `Judul "${anime.title}" belum ditemukan atau diblokir situs sumber. Putar trailer resmi atau masukkan custom stream URL.`,
+              true
+            );
+            return;
+          }
+
+          const ranked = [...foundResults].sort(function (a, b) {
+            return scoreBackendSeriesMatch(b.title, anime) - scoreBackendSeriesMatch(a.title, anime);
+          });
+
+          state.matchedBackendSeriesList = ranked;
+          state.selectedBackendSeriesUrl = ranked[0].url;
+
+          if (ranked.length > 1 && seriesBox && seriesSelect) {
+            seriesSelect.innerHTML = ranked
+              .map(function (r) {
+                return `<option value="${escapeHTML(r.url)}" class="bg-slatecard">${escapeHTML(r.title)}</option>`;
+              })
+              .join('');
+            seriesBox.classList.remove('hidden');
+          }
+
+          await loadEpisodesFromBackendSeriesUrl(
+            state.selectedBackendSeriesUrl,
+            episodeToPlay,
+            resumeSeconds
+          );
+        } catch (err) {
+          if (countBadge) {
+            countBadge.className =
+              'px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+            countBadge.textContent = 'Server Sibuk';
+          }
+          updateBackendLookupBar('Server Sub Indo sedang sibuk');
+          showPlayerStatusOverlay(
+            false,
+            'Situs sumber sedang membatasi akses atau sibuk',
+            'Gunakan Trailer Resmi YouTube atau tempel link .m3u8 / .mp4 di Custom Stream Loader.',
+            true
+          );
+        }
+      }
+
+      async function loadEpisodesFromBackendSeriesUrl(seriesUrl, episodeToPlay, resumeSeconds) {
+        const countBadge = document.getElementById('scrapedEpCountBadge');
+        const filterRow = document.getElementById('epFilterToggleRow');
+        state.scrapedEpisodesMap = {};
+
+        updateBackendLookupBar('Mengambil daftar episode...');
+        showPlayerStatusOverlay(
+          true,
+          'Mengambil daftar episode...',
+          'Memuat daftar episode dari server Sub Indo',
+          false
+        );
+
+        try {
+          const epRes = await fetchWithTimeout(
+            `${state.backendUrl}/episodes?url=${encodeURIComponent(seriesUrl)}`,
+            {},
+            14000
+          );
+          if (!epRes.ok) throw new Error(`HTTP ${epRes.status}`);
+          const epData = await epRes.json();
+          const rawList = Array.isArray(epData.episodes) ? epData.episodes : [];
+
+          const chronological = [...rawList].reverse();
+          chronological.forEach(function (epItem, idx) {
+            const parsedNum = parseEpisodeNumberFromTitle(epItem.title, idx + 1);
+            state.scrapedEpisodesMap[parsedNum] = {
+              title: epItem.title,
+              url: epItem.url,
+            };
+          });
+
+          const totalScraped = Object.keys(state.scrapedEpisodesMap).length;
+          if (countBadge) {
+            if (totalScraped > 0) {
+              countBadge.className =
+                'px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-wcyan/20 text-wcyan border border-wcyan/40';
+              countBadge.textContent = `${totalScraped} Ep Tersedia`;
+            } else {
+              countBadge.className =
+                'px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slatehover text-slate-400 border border-slateborder';
+              countBadge.textContent = '0 Ep';
+            }
+          }
+
+          if (totalScraped > 0) {
+            updateBackendLookupBar(`Ditemukan ${totalScraped} episode di server`);
+            filterRow?.classList.remove('hidden');
+          } else {
+            updateBackendLookupBar('0 episode ditemukan di server');
+          }
+
+          const maxScrapedEp = Math.max(0, ...Object.keys(state.scrapedEpisodesMap).map(Number));
+          if (maxScrapedEp > getTotalEpisodes(state.currentAnime)) {
+            state.currentAnime.episodes = maxScrapedEp;
+          }
+
+          renderEpisodeSelector();
+          await selectEpisode(episodeToPlay, resumeSeconds);
+        } catch (err) {
+          if (countBadge) countBadge.textContent = 'Gagal Muat Ep';
+          updateBackendLookupBar('Gagal mengambil daftar episode');
+          showPlayerStatusOverlay(
+            false,
+            'Gagal memuat daftar episode dari server',
+            'Situs sumber sedang sibuk. Putar trailer resmi atau masukkan Custom Stream URL.',
+            true
+          );
+        }
+      }
+
+      /* =====================================================================
+         12. WATCH ROOM, EPISODE GRID & STREAM PLAYBACK
+         ===================================================================== */
+      function openWatchRoom(anime, episode, resumeSeconds) {
+        if (!anime) return;
+        const epNum = episode || 1;
+        const resumeSec = resumeSeconds || 0;
+
+        state.currentAnime = { ...anime };
+        state.currentEpisode = epNum;
+        state.selectedRangeIndex = Math.floor((epNum - 1) / EPISODE_RANGE_SIZE);
+        clearAutoNextTimer();
+
+        switchView('watch');
+
+        const posterImg = document.getElementById('detailPoster');
+        const fallbackTitle = document.getElementById('detailPosterFallbackTitle');
+        if (fallbackTitle) fallbackTitle.textContent = anime.title;
+
+        if (posterImg) {
+          if (anime.coverImage) {
+            posterImg.style.display = 'block';
+            posterImg.src = anime.coverImage;
+          } else {
+            posterImg.style.display = 'none';
+          }
+        }
+
+        document.getElementById('detailTitle').textContent = anime.title;
+        document.getElementById('detailAltTitle').textContent =
+          anime.romaji && anime.romaji !== anime.title
+            ? `${anime.romaji}${anime.year ? ` • ${anime.year}` : ''}`
+            : anime.year
+            ? `Tahun Rilis ${anime.year}`
+            : 'Anime Series';
+
+        document.getElementById('detailScore').textContent = anime.score ? `★ ${anime.score}` : '★ N/A';
+        document.getElementById('detailStatus').textContent = anime.status || 'Finished';
+        document.getElementById('detailStudio').textContent = anime.studio || 'Studio';
+        document.getElementById('detailSynopsis').textContent =
+          anime.synopsis || 'Sinopsis belum tersedia untuk judul ini.';
+
+        const genresBox = document.getElementById('detailGenres');
+        if (genresBox) {
+          genresBox.innerHTML = (anime.genres || [])
+            .map(function (g) {
+              return `<span class="px-2.5 py-1 rounded-lg bg-obsidian border border-slateborder text-[11px] text-slate-300">${escapeHTML(g)}</span>`;
+            })
+            .join('');
+        }
+
+        updateWatchlistButtonsUI();
+        setPlayerModeTabUI('server');
+        renderEpisodeSelector();
+        updatePrevNextButtons();
+        loadDanmakuForCurrentEpisode();
+
+        resolveBackendEpisodesForAnime(state.currentAnime, epNum, resumeSec);
+      }
+
+      function getTotalEpisodes(anime) {
+        const eps = Number(anime && anime.episodes);
+        return eps && eps > 0 ? eps : 12;
+      }
+
+      function updateEpisodeFilterTabsUI() {
+        const allBtn = document.getElementById('epFilterAllBtn');
+        const srvBtn = document.getElementById('epFilterServerBtn');
+        if (!allBtn || !srvBtn) return;
+
+        if (state.episodeFilterMode === 'server') {
+          srvBtn.className =
+            'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-wcyan/20 text-wcyan transition-colors min-h-[34px]';
+          allBtn.className =
+            'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition-colors min-h-[34px]';
+        } else {
+          allBtn.className =
+            'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slatehover text-white transition-colors min-h-[34px]';
+          srvBtn.className =
+            'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition-colors min-h-[34px]';
+        }
+      }
+
+      function renderEpisodeSelector() {
+        const totalEps = getTotalEpisodes(state.currentAnime);
+        const sub = document.getElementById('episodeCountSubtitle');
+        const rangeIndicator = document.getElementById('episodeRangeIndicator');
+        const rangeTabs = document.getElementById('episodeRangeTabs');
+        const epGrid = document.getElementById('episodeGrid');
+        if (!epGrid) return;
+
+        const watchedMap = loadJSON(STORAGE_KEYS.WATCHED_EPS, {});
+        const watchedList = watchedMap[state.currentAnime.id] || [];
+
+        if (state.episodeFilterMode === 'server') {
+          rangeTabs?.classList.add('hidden');
+          const serverEps = Object.keys(state.scrapedEpisodesMap)
+            .map(Number)
+            .sort(function (a, b) {
+              return a - b;
+            });
+
+          if (sub) sub.textContent = `${serverEps.length} Episode tersedia di server`;
+          if (rangeIndicator) rangeIndicator.textContent = 'Server';
+
+          if (!serverEps.length) {
+            epGrid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-500">Belum ada episode dari server.</div>`;
+            return;
+          }
+
+          epGrid.innerHTML = serverEps
+            .map(function (ep) {
+              const isCurrent = ep === state.currentEpisode;
+              const isWatched = watchedList.includes(ep);
+              let cls = 'bg-obsidian hover:bg-slatehover border-slateborder text-slate-300';
+              if (isCurrent) {
+                cls = 'bg-wcyan/25 border-wcyan text-white font-bold shadow-sm';
+              } else if (isWatched) {
+                cls = 'bg-slatehover/60 border-slateborder text-slate-500';
+              }
+              return `
+                <button
+                  type="button"
+                  data-action="select-episode"
+                  data-value="${ep}"
+                  class="py-2 px-1.5 rounded-xl border text-xs font-mono font-medium text-center transition-all min-h-[42px] flex flex-col items-center justify-center ${cls}"
+                >
+                  <span>${ep}</span>
+                  <span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-white' : 'bg-wcyan'} mx-auto mt-0.5 block"></span>
+                </button>
+              `;
+            })
+            .join('');
+          return;
+        }
+
+        if (sub) sub.textContent = `Total ${totalEps} Episode • Klik untuk putar`;
+
+        if (totalEps > EPISODE_RANGE_SIZE && rangeTabs) {
+          const rangeCount = Math.ceil(totalEps / EPISODE_RANGE_SIZE);
+          rangeTabs.classList.remove('hidden');
+          rangeTabs.innerHTML = Array.from({ length: rangeCount })
+            .map(function (_, idx) {
+              const start = idx * EPISODE_RANGE_SIZE + 1;
+              const end = Math.min((idx + 1) * EPISODE_RANGE_SIZE, totalEps);
+              const active = idx === state.selectedRangeIndex;
+              return `
+                <button
+                  type="button"
+                  data-action="select-ep-range"
+                  data-value="${idx}"
+                  class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-mono font-semibold border transition-all min-h-[36px] ${
+                    active
+                      ? 'bg-wcyan/20 text-wcyan border-wcyan/55'
+                      : 'bg-obsidian text-slate-400 border-slateborder hover:text-white hover:bg-slatehover'
+                  }"
+                >
+                  ${start}-${end}
+                </button>
+              `;
+            })
+            .join('');
+        } else {
+          rangeTabs?.classList.add('hidden');
+        }
+
+        const startEp = state.selectedRangeIndex * EPISODE_RANGE_SIZE + 1;
+        const endEp = Math.min((state.selectedRangeIndex + 1) * EPISODE_RANGE_SIZE, totalEps);
+        if (rangeIndicator) rangeIndicator.textContent = `${startEp} - ${endEp}`;
+
+        const pills = [];
+        for (let ep = startEp; ep <= endEp; ep++) {
+          const isCurrent = ep === state.currentEpisode;
+          const isWatched = watchedList.includes(ep);
+          const hasScrapedStream = Boolean(state.scrapedEpisodesMap[ep]);
+
+          let cls = 'bg-obsidian hover:bg-slatehover border-slateborder text-slate-300';
+          if (isCurrent) {
+            cls = 'bg-wcyan/25 border-wcyan text-white font-bold shadow-sm';
+          } else if (isWatched) {
+            cls = 'bg-slatehover/60 border-slateborder text-slate-500';
+          }
+
+          const dotHtml = hasScrapedStream
+            ? `<span class="w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-white' : 'bg-wcyan'} mx-auto mt-0.5 block"></span>`
+            : '';
+
+          pills.push(`
+            <button
+              type="button"
+              data-action="select-episode"
+              data-value="${ep}"
+              class="py-2 px-1.5 rounded-xl border text-xs font-mono font-medium text-center transition-all min-h-[42px] flex flex-col items-center justify-center ${cls}"
+            >
+              <span>${ep}</span>
+              ${dotHtml}
+            </button>
+          `);
+        }
+
+        epGrid.innerHTML = pills.join('');
+      }
+
+      function updatePrevNextButtons() {
+        const prevBtn = document.getElementById('prevEpBtn');
+        const nextBtn = document.getElementById('nextEpBtn');
+        const totalEps = getTotalEpisodes(state.currentAnime);
+
+        if (prevBtn) prevBtn.disabled = state.currentEpisode <= 1;
+        if (nextBtn) nextBtn.disabled = state.currentEpisode >= totalEps;
+      }
+
+      function updateYoutubeChannelSearchLinks() {
+        if (!state.currentAnime) return;
+        const baseTitle = state.currentAnime.title;
+        const ep = state.currentEpisode;
+
+        const museLink = document.getElementById('museSearchLink');
+        const anioneLink = document.getElementById('anioneSearchLink');
+        const overlayYtLink = document.getElementById('overlayYoutubeSearchLink');
+
+        if (museLink) {
+          museLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+            `${baseTitle} Episode ${ep} Muse Indonesia`
+          )}`;
+        }
+        if (anioneLink) {
+          anioneLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+            `${baseTitle} Episode ${ep} Ani-One Asia`
+          )}`;
+        }
+        if (overlayYtLink) {
+          overlayYtLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+            `${baseTitle} Episode ${ep} Sub Indo`
+          )}`;
+        }
+      }
+
+      async function selectEpisode(ep, resumeSeconds) {
+        const resumeSec = resumeSeconds || 0;
+        state.currentEpisode = ep;
+        const badge = document.getElementById('watchEpBadge');
+        if (badge) badge.textContent = `Episode ${ep}`;
+        clearAutoNextTimer();
+        updateYoutubeChannelSearchLinks();
+        updatePrevNextButtons();
+
+        const watchedMap = loadJSON(STORAGE_KEYS.WATCHED_EPS, {});
+        const id = state.currentAnime.id;
+        if (!watchedMap[id]) watchedMap[id] = [];
+        if (!watchedMap[id].includes(ep)) {
+          watchedMap[id].push(ep);
+          saveJSON(STORAGE_KEYS.WATCHED_EPS, watchedMap);
+        }
+
+        renderEpisodeSelector();
+        loadDanmakuForCurrentEpisode();
+        saveContinueWatching(resumeSec, 0);
+
+        if (state.playerMode === 'youtube') {
+          loadYoutubeMode();
+          return;
+        }
+
+        const scrapedEp = state.scrapedEpisodesMap[ep];
+        if (!scrapedEp || !scrapedEp.url) {
+          updateBackendLookupBar(`Ep ${ep} belum tersedia di server`);
+          showPlayerStatusOverlay(
+            false,
+            `Episode ${ep} belum tersedia di server Sub Indo`,
+            'Pilih episode bertitik biru, putar trailer resmi di YouTube, atau tempel Custom Stream URL.',
+            true
+          );
+          return;
+        }
+
+        updateBackendLookupBar(`Memuat stream Ep ${ep}...`);
+        showPlayerStatusOverlay(
+          true,
+          `Mengambil video Episode ${ep}...`,
+          scrapedEp.title || 'Menghubungkan ke server stream',
+          false
+        );
+
+        try {
+          const streamRes = await fetchWithTimeout(
+            `${state.backendUrl}/stream?episode_url=${encodeURIComponent(scrapedEp.url)}`,
+            {},
+            15000
+          );
+
+          if (!streamRes.ok) {
+            throw new Error(`HTTP ${streamRes.status}`);
+          }
+
+          const streamData = await streamRes.json();
+          if (!streamData || !streamData.stream_url) {
+            throw new Error('Link stream kosong');
+          }
+
+          hidePlayerStatusOverlay();
+
+          if (streamData.type === 'direct') {
+            updateBackendLookupBar(`Direct HLS/MP4 • Ep ${ep}`);
+            playDirectStream(streamData.stream_url, resumeSec);
+          } else {
+            updateBackendLookupBar(`Server Embed • Ep ${ep}`);
+            playEmbedIframe(streamData.stream_url);
+          }
+        } catch (err) {
+          updateBackendLookupBar(`Stream Ep ${ep} gagal dimuat`);
+          showPlayerStatusOverlay(
+            false,
+            `Gagal memuat video Episode ${ep}`,
+            'Situs sumber sedang sibuk atau link kadaluarsa. Putar trailer resmi atau tempel link manual.',
+            true
+          );
+        }
+      }
+
+      /* =====================================================================
+         13. DUAL PLAYER STAGE HELPERS (HLS VIDEO VS EMBED IFRAME)
+         ===================================================================== */
+      function showPlayerStatusOverlay(isLoading, title, subtitle, showActions) {
+        const overlay = document.getElementById('playerStatusOverlay');
+        const spinner = document.getElementById('playerSpinner');
+        const titleEl = document.getElementById('playerStatusTitle');
+        const subEl = document.getElementById('playerStatusSub');
+        const actionsEl = document.getElementById('playerFallbackActions');
+
+        if (!overlay) return;
+        overlay.classList.remove('hidden');
+        spinner?.classList.toggle('hidden', !isLoading);
+        if (titleEl) titleEl.textContent = title;
+        if (subEl) subEl.textContent = subtitle;
+        actionsEl?.classList.toggle('hidden', !showActions);
+      }
+
+      function hidePlayerStatusOverlay() {
+        document.getElementById('playerStatusOverlay')?.classList.add('hidden');
+      }
+
+      function setPlayerModeTabUI(mode) {
+        state.playerMode = mode;
+        const modeServerBtn = document.getElementById('modeServerBtn');
+        const modeYoutubeBtn = document.getElementById('modeYoutubeBtn');
+
+        if (mode === 'server') {
+          if (modeServerBtn) {
+            modeServerBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-wcyan/20 text-white border border-wcyan/50 flex items-center gap-1.5 min-h-[40px]';
+          }
+          if (modeYoutubeBtn) {
+            modeYoutubeBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5 min-h-[40px]';
+          }
+        } else {
+          if (modeYoutubeBtn) {
+            modeYoutubeBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-rose-500/15 text-white border border-rose-500/40 flex items-center gap-1.5 min-h-[40px]';
+          }
+          if (modeServerBtn) {
+            modeServerBtn.className =
+              'px-3.5 py-2 rounded-xl text-xs font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5 min-h-[40px]';
+          }
+        }
+      }
+
+      function setPlayerMode(mode) {
+        setPlayerModeTabUI(mode);
+        if (mode === 'youtube') {
+          loadYoutubeMode();
+        } else {
+          selectEpisode(state.currentEpisode, 0);
+        }
+      }
+
+      function playDirectStream(streamUrl, startTime) {
+        const start = startTime || 0;
+        state.serverStreamKind = 'direct';
+        const video = document.getElementById('hlsVideo');
+        const iframe = document.getElementById('embedIframe');
+        const controls = document.getElementById('customControls');
+
+        stopEmbedDanmakuClock();
+        if (iframe) {
+          iframe.src = '';
+          iframe.classList.add('hidden');
+        }
+
+        video?.classList.remove('hidden');
+        controls?.classList.remove('hidden');
+
+        if (state.hlsInstance) {
+          state.hlsInstance.destroy();
+          state.hlsInstance = null;
+        }
+
+        const isM3u8 = streamUrl.includes('.m3u8');
+
+        if (isM3u8 && window.Hls && window.Hls.isSupported()) {
+          const hls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+          hls.loadSource(streamUrl);
+          hls.attachMedia(video);
+          hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+            if (start > 0) video.currentTime = start;
+            video.play().catch(function () {});
+          });
+          hls.on(window.Hls.Events.ERROR, function (_, data) {
+            if (data && data.fatal) {
+              showPlayerStatusOverlay(
+                false,
+                'Stream HLS terputus',
+                'Link video tidak dapat diakses. Coba ulangi atau gunakan sumber lain.',
+                true
+              );
+            }
+          });
+          state.hlsInstance = hls;
+        } else {
+          video.src = streamUrl;
+          video.addEventListener(
+            'loadedmetadata',
+            function () {
+              if (start > 0) video.currentTime = start;
+              video.play().catch(function () {});
+            },
+            { once: true }
+          );
+        }
+      }
+
+      function playEmbedIframe(embedUrl) {
+        state.serverStreamKind = 'iframe';
+        const video = document.getElementById('hlsVideo');
+        const iframe = document.getElementById('embedIframe');
+        const controls = document.getElementById('customControls');
+
+        pauseHlsOnly();
+        video?.classList.add('hidden');
+        controls?.classList.add('hidden');
+
+        if (iframe) {
+          iframe.classList.remove('hidden');
+          iframe.src = embedUrl;
+        }
+        startEmbedDanmakuClock();
+      }
+
+      function extractYoutubeId(input) {
+        if (!input) return null;
+        try {
+          const urlObj = new URL(input);
+          if (urlObj.hostname.includes('youtu.be')) {
+            return urlObj.pathname.replace('/', '').slice(0, 11) || null;
+          }
+          if (urlObj.hostname.includes('youtube.com')) {
+            const vParam = urlObj.searchParams.get('v');
+            if (vParam) return vParam.slice(0, 11);
+            const parts = urlObj.pathname.split('/').filter(Boolean);
+            if (parts.length >= 2 && (parts[0] === 'embed' || parts[0] === 'shorts' || parts[0] === 'v')) {
+              return parts[1].slice(0, 11);
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function loadYoutubeMode(customYtId) {
+        hidePlayerStatusOverlay();
+        updateBackendLookupBar('Mode Trailer / YouTube');
+        const ytId =
+          customYtId ||
+          (state.currentAnime && state.currentAnime.youtubeTrailerId) ||
+          'ZEkwCGJ3o7M';
+
+        playEmbedIframe(
+          `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1`
+        );
+      }
+
+      function pauseHlsOnly() {
+        try {
+          document.getElementById('hlsVideo')?.pause();
+        } catch (e) {}
+      }
+
+      function pauseAllPlayers() {
+        pauseHlsOnly();
+        stopEmbedDanmakuClock();
+        const iframe = document.getElementById('embedIframe');
+        if (iframe) iframe.src = '';
+      }
+
+      /* =====================================================================
+         14. WATCHLIST & CONTINUE WATCHING PERSISTENCE
+         ===================================================================== */
+      function updateWatchlistButtonsUI() {
+        if (!state.currentAnime) return;
+        const list = loadJSON(STORAGE_KEYS.WATCHLIST, []);
+        const exists = list.some((item) => item.animeId === state.currentAnime.id);
+
+        const cardBtn = document.getElementById('toggleWatchlistBtn');
+        const cardIcon = document.getElementById('watchlistHeartIcon');
+        const cardText = document.getElementById('watchlistBtnText');
+
+        const topBtn = document.getElementById('topWatchlistBtn');
+        const topIcon = document.getElementById('topWatchlistIcon');
+        const topText = document.getElementById('topWatchlistText');
+
+        if (exists) {
+          if (cardBtn)
+            cardBtn.className =
+              'w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all bg-wcyan/15 border-wcyan/45 text-wcyan min-h-[42px]';
+          if (cardIcon) cardIcon.setAttribute('fill', 'currentColor');
+          if (cardText) cardText.textContent = 'Tersimpan';
+
+          if (topBtn)
+            topBtn.className =
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-wcyan/15 border border-wcyan/45 text-xs font-semibold text-wcyan transition-colors min-h-[42px]';
+          if (topIcon) topIcon.setAttribute('fill', 'currentColor');
+          if (topText) topText.textContent = 'Tersimpan';
+        } else {
+          if (cardBtn)
+            cardBtn.className =
+              'w-full py-2.5 px-4 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all bg-slatehover hover:bg-slateborder border-slateborder text-white min-h-[42px]';
+          if (cardIcon) cardIcon.setAttribute('fill', 'none');
+          if (cardText) cardText.textContent = '+ Watchlist';
+
+          if (topBtn)
+            topBtn.className =
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slatecard hover:bg-slatehover border border-slateborder text-xs font-semibold text-slate-200 transition-colors min-h-[42px]';
+          if (topIcon) topIcon.setAttribute('fill', 'none');
+          if (topText) topText.textContent = '+ Watchlist';
+        }
+      }
+
+      function toggleWatchlist() {
+        if (!state.currentAnime) return;
+        const list = loadJSON(STORAGE_KEYS.WATCHLIST, []);
+        const idx = list.findIndex((item) => item.animeId === state.currentAnime.id);
+
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          showToast('Dihapus dari Watchlist');
+        } else {
+          list.unshift({
+            animeId: state.currentAnime.id,
+            title: state.currentAnime.title,
+            image: state.currentAnime.coverImage || '',
+            score: state.currentAnime.score,
+            episodes: state.currentAnime.episodes,
+            addedAt: Date.now(),
+            animeData: state.currentAnime,
+          });
+          showToast('Tersimpan di Watchlist', 'success');
+        }
+
+        saveJSON(STORAGE_KEYS.WATCHLIST, list);
+        updateWatchlistButtonsUI();
+        updateLibraryBadges();
+      }
+
+      function saveContinueWatching(progressSeconds, durationSeconds) {
+        if (!state.currentAnime) return;
+        const list = loadJSON(STORAGE_KEYS.CONTINUE, []);
+        const filtered = list.filter((item) => item.animeId !== state.currentAnime.id);
+
+        filtered.unshift({
+          animeId: state.currentAnime.id,
+          title: state.currentAnime.title,
+          image: state.currentAnime.coverImage || '',
+          episode: state.currentEpisode,
+          progressSeconds: Math.floor(progressSeconds || 0),
+          durationSeconds: Math.floor(durationSeconds || 0),
+          updatedAt: Date.now(),
+          animeData: state.currentAnime,
+        });
+
+        saveJSON(STORAGE_KEYS.CONTINUE, filtered.slice(0, 20));
+        updateLibraryBadges();
+      }
+
+      /* =====================================================================
+         15. LIVE DANMAKU ENGINE (OVER BOTH DIRECT VIDEO & IFRAME EMBED)
+         ===================================================================== */
+      function getDanmakuStorageKey() {
+        if (!state.currentAnime) return null;
+        return `${STORAGE_KEYS.DANMAKU_PREFIX}${state.currentAnime.id}_${state.currentEpisode}`;
+      }
+
+      function loadDanmakuForCurrentEpisode() {
+        const layer = document.getElementById('danmakuLayer');
+        if (layer) layer.innerHTML = '';
+        state.firedDanmakuIds.clear();
+        state.danmakuLanes.fill(0);
+
+        const key = getDanmakuStorageKey();
+        const userComments = key ? loadJSON(key, []) : [];
+
+        state.danmakuPool = [
+          ...SEEDED_DANMAKU.map((item, idx) => ({
+            id: `seed_${idx}`,
+            time: item.time,
+            text: item.text,
+            color: item.color,
+            isMine: false,
+          })),
+          ...userComments.map((item, idx) => ({
+            id: `user_${idx}_${item.time}`,
+            time: item.time,
+            text: item.text,
+            color: item.color || '#FFFFFF',
+            isMine: true,
+          })),
+        ];
+
+        setTimeout(function () {
+          if (state.danmakuEnabled && state.activeView === 'watch') {
+            spawnDanmakuBubble(`Episode ${state.currentEpisode} mulai! 🔥`, '#00D4FF', false);
+          }
+        }, 450);
+      }
+
+      function allocateDanmakuLane() {
+        const now = performance.now();
+        let bestLane = 0;
+        let earliest = state.danmakuLanes[0];
+        for (let i = 1; i < state.danmakuLanes.length; i++) {
+          if (state.danmakuLanes[i] < earliest) {
+            earliest = state.danmakuLanes[i];
+            bestLane = i;
+          }
+        }
+        state.danmakuLanes[bestLane] = now;
+        return bestLane;
+      }
+
+      function getDanmakuDurationMs(totalDistance) {
+        const speedFactor =
+          state.danmakuSpeed === 'slow' ? 13 : state.danmakuSpeed === 'fast' ? 6.5 : 9.5;
+        return Math.max(4500, Math.min(13000, totalDistance * speedFactor));
+      }
+
+      function spawnDanmakuBubble(text, color, isMine) {
+        if (!state.danmakuEnabled) return;
+        const layer = document.getElementById('danmakuLayer');
+        const stage = document.getElementById('videoStage');
+        if (!layer || !stage) return;
+
+        const stageWidth = stage.clientWidth || 640;
+        const lane = allocateDanmakuLane();
+        const topPercent = 6 + lane * 8.5;
+
+        const el = document.createElement('div');
+        el.className = `danmaku-item text-xs sm:text-sm ${isMine ? 'danmaku-mine' : ''}`;
+        el.style.top = `${topPercent}%`;
+        el.style.color = color || '#FFFFFF';
+        el.textContent = text;
+
+        layer.appendChild(el);
+
+        const bubbleWidth = el.offsetWidth || 160;
+        const totalDistance = stageWidth + bubbleWidth + 40;
+        const durationMs = getDanmakuDurationMs(totalDistance);
+
+        if (typeof el.animate === 'function') {
+          const anim = el.animate(
+            [
+              { transform: 'translateX(0px)' },
+              { transform: `translateX(-${totalDistance}px)` },
+            ],
+            { duration: durationMs, easing: 'linear' }
+          );
+          anim.onfinish = function () {
+            el.remove();
+          };
+        } else {
+          el.style.transition = `transform ${durationMs}ms linear`;
+          requestAnimationFrame(function () {
+            el.style.transform = `translateX(-${totalDistance}px)`;
+          });
+          setTimeout(function () {
+            el.remove();
+          }, durationMs + 100);
+        }
+      }
+
+      function checkDanmakuSync(currentSec) {
+        if (!state.danmakuEnabled) return;
+        const effectiveTime = Math.floor(currentSec) % 60;
+        if (effectiveTime === 0) {
+          state.firedDanmakuIds.clear();
+        }
+
+        state.danmakuPool.forEach(function (item) {
+          const itemSlot = Math.floor(item.time) % 60;
+          if (itemSlot === effectiveTime && !state.firedDanmakuIds.has(item.id)) {
+            state.firedDanmakuIds.add(item.id);
+            spawnDanmakuBubble(item.text, item.color, item.isMine);
+          }
+        });
+      }
+
+      function startEmbedDanmakuClock() {
+        stopEmbedDanmakuClock();
+        state.embedClockSeconds = 0;
+        state.embedClockInterval = setInterval(function () {
+          if (state.activeView === 'watch' && state.serverStreamKind === 'iframe') {
+            state.embedClockSeconds += 1;
+            checkDanmakuSync(state.embedClockSeconds);
+          }
+        }, 1000);
+      }
+
+      function stopEmbedDanmakuClock() {
+        if (state.embedClockInterval) {
+          clearInterval(state.embedClockInterval);
+          state.embedClockInterval = null;
+        }
+      }
+
+      /* =====================================================================
+         16. AUTO-NEXT EPISODE HANDLER
+         ===================================================================== */
+      function clearAutoNextTimer() {
+        if (state.autoNextTimer) {
+          clearInterval(state.autoNextTimer);
+          state.autoNextTimer = null;
+        }
+        document.getElementById('autoNextBanner')?.classList.add('hidden');
+      }
+
+      function triggerAutoNextCountdown() {
+        if (!state.autoNext || !state.currentAnime) return;
+        const totalEps = getTotalEpisodes(state.currentAnime);
+        if (state.currentEpisode >= totalEps) return;
+
+        const nextEp = state.currentEpisode + 1;
+        let remaining = 3;
+        document.getElementById('nextEpNumberLabel').textContent = `Ep ${nextEp}`;
+        document.getElementById('autoNextCountdown').textContent = String(remaining);
+
+        clearAutoNextTimer();
+        document.getElementById('autoNextBanner').classList.remove('hidden');
+
+        state.autoNextTimer = setInterval(function () {
+          remaining -= 1;
+          document.getElementById('autoNextCountdown').textContent = String(remaining);
+          if (remaining <= 0) {
+            clearAutoNextTimer();
+            state.selectedRangeIndex = Math.floor((nextEp - 1) / EPISODE_RANGE_SIZE);
+            selectEpisode(nextEp, 0);
+            showToast(`Memutar Episode ${nextEp}`);
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         17. CONTINUE WATCHING & WATCHLIST RENDERERS
+         ===================================================================== */
+      function renderContinueView() {
+        const list = loadJSON(STORAGE_KEYS.CONTINUE, []);
+        const grid = document.getElementById('continueGrid');
+        const empty = document.getElementById('emptyContinueState');
+        const clearBtn = document.getElementById('clearContinueBtn');
+
+        clearBtn?.classList.toggle('hidden', list.length === 0);
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = list
+          .map(function (item) {
+            const pct =
+              item.durationSeconds > 0
+                ? Math.min(100, Math.round((item.progressSeconds / item.durationSeconds) * 100))
+                : 15;
+            const timeText =
+              item.progressSeconds > 0 ? `Menit ${formatTime(item.progressSeconds)}` : 'Terakhir dibuka';
+            const imgHtml = item.image
+              ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" onerror="this.onerror=null;this.style.display='none';" class="absolute inset-0 w-full h-full object-cover z-10" />`
+              : '';
+
+            return `
+              <div class="bg-slatecard border border-slateborder hover:border-wcyan/45 rounded-2xl p-3 flex gap-3.5 items-center transition-all">
+                <div class="relative w-16 h-24 rounded-xl border border-slateborder overflow-hidden shrink-0 bg-gradient-to-br from-slatehover to-obsidian flex items-center justify-center p-1 text-center">
+                  <span class="text-[9px] font-semibold text-slate-400 line-clamp-3">${escapeHTML(item.title)}</span>
+                  ${imgHtml}
+                </div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-wcyan/15 text-wcyan text-[10px] font-semibold mb-1">
+                      Episode ${item.episode} • ${timeText}
+                    </span>
+                    <h3 class="text-sm font-semibold text-white truncate">${escapeHTML(item.title)}</h3>
+                  </div>
+
+                  <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-wcyan to-wblue rounded-full" style="width: ${pct}%"></div>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      data-action="resume-continue"
+                      data-id="${item.animeId}"
+                      class="px-3.5 py-1.5 rounded-xl bg-wcyan text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity min-h-[36px]"
+                    >
+                      Lanjut
+                    </button>
+                    <button
+                      type="button"
+                      data-action="remove-continue"
+                      data-id="${item.animeId}"
+                      class="px-2.5 py-1.5 rounded-xl bg-obsidian hover:bg-rose-500/15 text-slate-400 hover:text-rose-300 text-xs transition-colors min-h-[36px]"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderWatchlistView() {
+        const list = loadJSON(STORAGE_KEYS.WATCHLIST, []);
+        const grid = document.getElementById('watchlistGrid');
+        const empty = document.getElementById('emptyWatchlistState');
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = list
+          .map(function (item) {
+            const score = item.score ? `★ ${item.score}` : '★ N/A';
+            const imgHtml = item.image
+              ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" onerror="this.onerror=null;this.style.display='none';" class="absolute inset-0 w-full h-full object-cover z-10" />`
+              : '';
+
+            return `
+              <div class="bg-slatecard border border-slateborder hover:border-wcyan/45 rounded-2xl overflow-hidden flex flex-col">
+                <div data-action="open-saved-watchlist" data-id="${item.animeId}" class="relative aspect-[3/4] bg-gradient-to-br from-slatehover to-obsidian flex items-center justify-center p-3 text-center">
+                  <span class="text-xs font-semibold text-slate-300 line-clamp-3">${escapeHTML(item.title)}</span>
+                  ${imgHtml}
+                  <span class="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded-lg bg-obsidian/85 border border-white/10 text-[11px] font-semibold text-amber-300 pointer-events-none">
+                    ${score}
+                  </span>
+                </div>
+                <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${escapeHTML(item.title)}</h3>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-action="open-saved-watchlist"
+                      data-id="${item.animeId}"
+                      class="flex-1 py-1.5 px-2.5 rounded-xl bg-wcyan/15 hover:bg-wcyan/25 border border-wcyan/35 text-wcyan text-xs font-semibold transition-colors min-h-[38px]"
+                    >
+                      Tonton
+                    </button>
+                    <button
+                      type="button"
+                      data-action="remove-watchlist"
+                      data-id="${item.animeId}"
+                      title="Hapus dari Watchlist"
+                      class="p-1.5 rounded-xl bg-obsidian hover:bg-rose-500/15 border border-slateborder text-slate-400 hover:text-rose-300 transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center"
+                    >
+                      <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /* =====================================================================
+         18. SEARCH, MEDIA & FORM INPUT LISTENERS
+         ===================================================================== */
+      function bindInputAndMediaListeners() {
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        let searchTimer = null;
+
+        function handleSearchExecution(val) {
+          state.searchQuery = val;
+          clearSearchBtn?.classList.toggle('hidden', val.length === 0);
+
+          if (state.activeView !== 'explore') {
+            switchView('explore');
+          }
+
+          renderCategoryBar();
+          state.catalogList = filterLocalCuratedAnime();
+          renderAnimeGrid();
+
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(function () {
+            fetchLiveCatalog(true);
+            searchBackendDirectly(val);
+          }, 400);
+        }
+
+        searchInput?.addEventListener('input', function (e) {
+          handleSearchExecution(e.target.value);
+        });
+
+        searchInput?.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            clearTimeout(searchTimer);
+            const val = e.target.value;
+            state.searchQuery = val;
+            fetchLiveCatalog(true);
+            searchBackendDirectly(val);
+          }
+        });
+
+        // Custom Backend URL Form
+        document.getElementById('backendUrlForm')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('backendUrlInput');
+          const rawUrl = inp ? inp.value.trim().replace(/\/+$/, '') : '';
+          if (!rawUrl) return;
+
+          state.backendUrl = rawUrl;
+          safeStorage.setItem(STORAGE_KEYS.BACKEND_URL, rawUrl);
+          const footerLbl = document.getElementById('footerApiLabel');
+          if (footerLbl) footerLbl.textContent = `Backend: ${rawUrl}`;
+
+          pingBackend().then(function (ok) {
+            showToast(ok ? 'Server terhubung!' : 'Server belum merespons', ok ? 'success' : 'warn');
+          });
+        });
+
+        // Switch matched backend series dropdown
+        document.getElementById('matchedSeriesSelect')?.addEventListener('change', function (e) {
+          const newUrl = e.target.value;
+          if (newUrl) {
+            state.selectedBackendSeriesUrl = newUrl;
+            loadEpisodesFromBackendSeriesUrl(newUrl, 1, 0);
+          }
+        });
+
+        // HTML5 Video Events
+        const video = document.getElementById('hlsVideo');
+        let lastSavedTick = 0;
+
+        video?.addEventListener('play', function () {
+          document.getElementById('playIcon')?.classList.add('hidden');
+          document.getElementById('pauseIcon')?.classList.remove('hidden');
+        });
+
+        video?.addEventListener('pause', function () {
+          document.getElementById('pauseIcon')?.classList.add('hidden');
+          document.getElementById('playIcon')?.classList.remove('hidden');
+        });
+
+        video?.addEventListener('timeupdate', function () {
+          const cur = video.currentTime || 0;
+          const dur = video.duration || 0;
+          document.getElementById('currentTimeLabel').textContent = formatTime(cur);
+          document.getElementById('durationLabel').textContent = formatTime(dur);
+
+          if (dur > 0) {
+            document.getElementById('seekSlider').value = ((cur / dur) * 100).toFixed(2);
+          }
+
+          checkDanmakuSync(cur);
+
+          if (Math.abs(cur - lastSavedTick) >= 5) {
+            lastSavedTick = cur;
+            saveContinueWatching(cur, dur);
+          }
+        });
+
+        video?.addEventListener('ended', function () {
+          triggerAutoNextCountdown();
+        });
+
+        document.getElementById('seekSlider')?.addEventListener('input', function (e) {
+          if (!video) return;
+          const dur = video.duration || 0;
+          if (dur > 0) {
+            video.currentTime = (Number(e.target.value) / 100) * dur;
+            state.firedDanmakuIds.clear();
+          }
+        });
+
+        document.getElementById('volumeSlider')?.addEventListener('input', function (e) {
+          if (!video) return;
+          video.volume = Number(e.target.value);
+          video.muted = video.volume === 0;
+          const muted = video.muted || video.volume === 0;
+          document.getElementById('volHighIcon')?.classList.toggle('hidden', muted);
+          document.getElementById('volMuteIcon')?.classList.toggle('hidden', !muted);
+        });
+
+        document.getElementById('speedSelect')?.addEventListener('change', function (e) {
+          if (video) video.playbackRate = Number(e.target.value);
+        });
+
+        document.getElementById('danmakuOpacitySlider')?.addEventListener('input', function (e) {
+          const pct = Number(e.target.value);
+          state.danmakuOpacity = pct / 100;
+          const layer = document.getElementById('danmakuLayer');
+          if (layer) layer.style.opacity = String(state.danmakuOpacity);
+          document.getElementById('danmakuOpacityLabel').textContent = `${pct}%`;
+        });
+
+        document.getElementById('danmakuSpeedSelect')?.addEventListener('change', function (e) {
+          state.danmakuSpeed = e.target.value;
+        });
+
+        document.getElementById('danmakuForm')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('danmakuInput');
+          const text = input ? input.value.trim() : '';
+          if (!text) return;
+
+          const currentSec =
+            state.serverStreamKind === 'direct'
+              ? Math.floor((video && video.currentTime) || 1)
+              : state.embedClockSeconds || 1;
+
+          if (!state.danmakuEnabled) {
+            document.getElementById('danmakuToggleBtn')?.click();
+          }
+
+          spawnDanmakuBubble(text, state.danmakuColor, true);
+
+          const key = getDanmakuStorageKey();
+          if (key) {
+            const saved = loadJSON(key, []);
+            saved.push({ time: currentSec, text, color: state.danmakuColor });
+            saveJSON(key, saved);
+            state.danmakuPool.push({
+              id: `user_${Date.now()}`,
+              time: currentSec,
+              text,
+              color: state.danmakuColor,
+              isMine: true,
+            });
+          }
+
+          if (input) input.value = '';
+        });
+
+        document.getElementById('customStreamForm')?.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('customStreamInput');
+          const url = input ? input.value.trim() : '';
+          if (!url) return;
+
+          hidePlayerStatusOverlay();
+          const ytId = extractYoutubeId(url);
+          if (ytId) {
+            setPlayerModeTabUI('youtube');
+            loadYoutubeMode(ytId);
+            showToast('Video YouTube dimuat dengan Live Danmaku!', 'success');
+          } else {
+            setPlayerModeTabUI('server');
+            updateBackendLookupBar('Custom Stream');
+            playDirectStream(url, 0);
+            showToast('Stream manual dimuat ke player!', 'success');
+          }
+        });
+      }
+
+      /* =====================================================================
+         19. BOOTSTRAP IMMEDIATELY
+         ===================================================================== */
+      function bootWysnime() {
+        try {
+          const footerLbl = document.getElementById('footerApiLabel');
+          if (footerLbl) footerLbl.textContent = `Backend: ${state.backendUrl}`;
+
+          renderCategoryBar();
+          renderGenreBar();
+          renderAnimeGrid();
+          updateLibraryBadges();
+          bindInputAndMediaListeners();
+
+          pingBackend();
+          fetchLiveCatalog(true);
+        } catch (err) {
+          console.error('Wysnime boot error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootWysnime);
+      } else {
+        bootWysnime();
+      }
+    })();
+  </script>
+</body>
+</html>
